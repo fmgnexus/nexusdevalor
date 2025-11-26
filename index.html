@@ -194,7 +194,7 @@
             </div>
         </section>
 
-        <!-- 8. Conheça nosso Mentor -->
+        <!-- 8. Serviços de Mentoria -->
         <section id="conheca-flavio" class="section-light profile-section">
             <div class="container content-grid-2">
                 <div class="profile-image-wrapper">
@@ -202,7 +202,7 @@
                 </div>
                 <div class="profile-text">
                     <h2 class="section-title-left">Serviços de Mentoria</h2>
-                    <h2 class="section-title-left">Conheça nosso Mentor</h2>
+                    <h3>Conheça nosso mentor</h3>
                     <p class="large-text">Flavio Goulart, Mentor Sênior na NEXUS DE VALOR CONSULTORIA</p>
                     <p>Com mais de 25 anos de experiência em setores estratégicos e regulados, atua como mentor na NEXUS DE VALOR CONSULTORIA com o propósito de impulsionar jovens profissionais em suas jornadas de crescimento e consolidação de carreira.</p>
                     <p>Sua trajetória inclui projetos de alcance global, inovação educacional e certificações inéditas em sustentabilidade — experiências que traduz em orientações práticas e estratégicas para quem busca acelerar o desenvolvimento profissional com propósito, ética e visão de futuro.</p>
@@ -216,7 +216,7 @@
         <section id="cases" class="section-light">
             <div class="container">
                 <h2 class="section-title">Cases Corporativos de Sucesso</h2>
-                <p class="intro-text">Alguns cases que refletem a experiência que será usada na mentoria.</p>
+                <p class="section-subtitle">Alguns cases refletem a experiência que será usada na mentoria.</p>
                 <div class="cases-grid">
                     <div class="case-item">
                         <h3>Certificação “Nature Positive” pela ONU</h3>
@@ -246,7 +246,7 @@
         <section id="depoimentos" class="section-light testimonials-section">
             <div class="container">
                 <h2 class="section-title">O Que Nossos Parceiros Dizem</h2>
-                <p class="intro-text">Experiência do mentor na visão de quem já desenvolveu projetos em parceria.</p>
+                <p class="section-subtitle">Experiência do mentor na visão de quem já desenvolveu projetos em parceria.</p>
                 <div class="testimonials-grid">
                     <div class="testimonial-intro-image">
                         <img src="flavio-formal.jpg" alt="Flávio Goulart" class="testimonial-profile-image">
@@ -333,7 +333,8 @@
         <div class="modal-content">
             <span class="close-button" data-modal-id="prediagnostico-modal">&times;</span>
             <h2 class="section-title-modal">Agende seu Pré-diagnóstico</h2>
-            <p class="modal-intro-text">Preencha o formulário abaixo e entraremos em contato para entender suas necessidades e apresentar uma proposta personalizada.</p>
+            <p class="form-required-note">Campos marcados com asterisco (*) são obrigatórios.</p>
+            <p class="form-lgpd-note">Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.</p>
             <form id="pre-diagnostico-form" action="https://formspree.io/f/mvgdevqr" method="POST">
                 <div class="form-group">
                     <label for="pd-nome">Nome Completo <span class="required">*</span></label>
@@ -374,6 +375,7 @@
                 </div>
                 <div class="form-group">
                     <label>Principal Área de Interesse <span class="required">*</span></label>
+                    <p class="form-instruction">Podem ser selecionadas mais de uma opção.</p>
                     <div class="checkbox-group">
                         <label><input type="checkbox" name="interesse[]" value="conformidade-regulatoria"> Conformidade Regulatória</label>
                         <label><input type="checkbox" name="interesse[]" value="gestao-reputacao"> Gestão da Reputação</label>
@@ -388,7 +390,6 @@
                     <label for="pd-mensagem">Mensagem (descreva brevemente sua necessidade)</label>
                     <textarea id="pd-mensagem" name="mensagem" rows="4"></textarea>
                 </div>
-                <p class="lgpd-note">Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.</p>
                 <button type="submit" class="btn-primary">Enviar Agendamento</button>
             </form>
             <div id="pd-form-message" class="form-status-message hidden"></div>
@@ -401,7 +402,8 @@
         <div class="modal-content">
             <span class="close-button" data-modal-id="mentoria-modal">&times;</span>
             <h2 class="section-title-modal">Receba informações sobre Mentoria</h2>
-            <p class="modal-intro-text">Preencha o formulário abaixo e entraremos em contato para apresentar as opções de mentoria e como podemos impulsionar sua carreira ou negócio.</p>
+            <p class="form-required-note">Campos marcados com asterisco (*) são obrigatórios.</p>
+            <p class="form-lgpd-note">Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.</p>
             <form id="mentoria-form" action="https://formspree.io/f/manaranp" method="POST">
                 <div class="form-group">
                     <label for="m-nome">Nome Completo <span class="required">*</span></label>
@@ -438,6 +440,7 @@
                 </div>
                 <div class="form-group">
                     <label>Principal Tópico de Mentoria <span class="required">*</span></label>
+                    <p class="form-instruction">Podem ser selecionadas mais de uma opção.</p>
                     <div class="checkbox-group">
                         <label><input type="checkbox" name="topico[]" value="desenvolvimento-carreira"> Desenvolvimento de Carreira</label>
                         <label><input type="checkbox" name="topico[]" value="gestao-lideranca-esg"> Gestão e Liderança ESG</label>
@@ -450,7 +453,6 @@
                     <label for="m-mensagem">Mensagem (descreva brevemente seu interesse)</label>
                     <textarea id="m-mensagem" name="mensagem" rows="4"></textarea>
                 </div>
-                <p class="lgpd-note">Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.</p>
                 <button type="submit" class="btn-primary">Enviar Solicitação</button>
             </form>
             <div id="m-form-message" class="form-status-message hidden"></div>
@@ -483,7 +485,7 @@
             dropdownToggle.addEventListener('click', function(e) {
                 e.preventDefault(); 
                 const parentLi = this.closest('.dropdown');
-                if (window.innerWidth > 768 || !mainNav.classList.contains('active')) {
+                if (window.innerWidth > 768 || !mainNav.classList.contains('active')) { // Only close others on desktop or if mobile menu is not active
                     dropdowns.forEach(openDropdown => {
                         if (openDropdown !== parentLi) {
                             openDropdown.classList.remove('active');
@@ -656,7 +658,7 @@
                 });
 
                 if (response.ok) {
-                    pdFormMessage.textContent = 'Seu agendamento de pré-diagnóstico foi enviado com sucesso! Em breve entraremos em contato. Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.';
+                    pdFormMessage.textContent = 'Seu agendamento de pré-diagnóstico foi enviado com sucesso! Em breve entraremos em contato.';
                     pdFormMessage.style.color = 'green';
                     pdFormMessage.classList.remove('hidden');
                     preDiagnosticoForm.reset();
@@ -710,7 +712,7 @@
                 });
 
                 if (response.ok) {
-                    mFormMessage.textContent = 'Sua solicitação de mentoria foi enviada com sucesso! Em breve entraremos em contato. Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.';
+                    mFormMessage.textContent = 'Sua solicitação de mentoria foi enviada com sucesso! Em breve entraremos em contato.';
                     mFormMessage.style.color = 'green';
                     mFormMessage.classList.remove('hidden');
                     mentoriaForm.reset();
