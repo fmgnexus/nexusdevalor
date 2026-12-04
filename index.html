@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Risk Mapping and Mitigation Consulting</title>
-<link rel="alternate" hreflang="en" href="index.html">
-<link rel="alternate" hreflang="pt-BR" href="../index.html">
-<link rel="alternate" hreflang="x-default" href="../index.html">
-<!-- The language selector and hreflang paths assume the root + /en/ folder structure. Adjust them if publishing uses a different folder organisation. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap">
+<title>Consultoria em Mapeamento e Mitigação de Riscos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+<!-- Os dois arquivos ficam na MESMA pasta ("index.html" e "index-en.html"). Ajuste os caminhos caso a publicação use outra organização de pastas. -->
+<link rel="alternate" hreflang="pt-BR" href="index.html">
+<link rel="alternate" hreflang="en" href="index-en.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
 <style>
 /* Skip artifact shell — fixed styles served beside every artifact.
    Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
@@ -1035,801 +1035,859 @@ table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: ce
 </script>
 <style>
 :root {
-  --accent: #102A43;
-  --accent-text: #102A43;
-  --accent-contrast: #ffffff;
-  --bg: #FFFFFF;
-  --surface: #F5F5F5;
-  --text: #1A1A1A;
-  --text-muted: #4A4A4A;
-  --border: #D9D9D9;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+--accent: #102a43;
+--accent-text: #102a43;
+--accent-contrast: #ffffff;
+--bg: #f5f5f5;
+--surface: #ffffff;
+--text: #1a1a1a;
+--text-muted: #5b6470;
+--border: #d9dde3;
+font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font-weight: 300; line-height: 1.65; margin: 0; }
-h1, h2, h3 { font-weight: 800; letter-spacing: -0.035em; color: var(--text); line-height: 1.08; margin: 0; }
-h3 { font-size: 1.25rem; letter-spacing: -0.02em; font-weight: 600; }
+body {
+background: var(--bg);
+color: var(--text);
+font-weight: 300;
+line-height: 1.7;
+-webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { color: var(--text); letter-spacing: -0.03em; font-weight: 700; line-height: 1.1; }
+h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
 p { margin: 0; }
-a { color: var(--accent); }
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 0; flex-wrap: wrap; }
-.logo { font-weight: 800; letter-spacing: -0.03em; color: var(--text); text-decoration: none; font-size: 1.05rem; }
-.nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.nav a { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; font-weight: 400; transition: color .2s; }
-.nav a:hover { color: var(--accent); }
-.lang-switch { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
-.lang-switch a { color: var(--text-muted); text-decoration: none; font-weight: 400; padding: 2px 0; border-bottom: 1px solid transparent; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 104px 0; border-top: 1px solid var(--border); }
+.section-head { display: grid; grid-template-columns: 72px 1fr; gap: 16px; margin-bottom: 56px; align-items: start; }
+.section-num { font-size: 0.8rem; font-weight: 500; color: var(--accent); letter-spacing: 0.12em; padding-top: 10px; }
+.section-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.section-sub { color: var(--text-muted); font-size: 1rem; margin-top: 14px; max-width: 620px; }
+.eyebrow-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.closing { margin-top: 48px; font-size: 1.05rem; font-weight: 500; color: var(--text); padding-top: 24px; border-top: 1px solid var(--border); }
+.note { font-size: 0.85rem; color: var(--text-muted); margin-top: 20px; }
+
+/* Header */
+.site-header {
+position: sticky; top: 0; z-index: 50;
+background: rgba(245, 245, 245, 0.92);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.brand-logo {
+height: 58px; width: auto; display: block; object-fit: contain;
+margin-right: 18px; image-rendering: -webkit-optimize-contrast;
+}
+@media (max-width: 767px) { .brand-logo { height: 42px; } }
+.nav { display: flex; gap: 26px; }
+.header-right { display: flex; align-items: center; gap: 26px; }
+.lang-switch { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 500; }
+.lang-switch a, .lang-switch span { color: var(--text-muted); padding: 4px 0; border-bottom: 1px solid transparent; transition: color .2s ease; }
 .lang-switch a:hover { color: var(--accent); }
-.lang-switch a[aria-current="true"] { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
-.lang-switch span { color: var(--border); }
-.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.form-status { font-size: 0.92rem; color: var(--text); border-left: 3px solid var(--accent); background: var(--surface); padding: 16px 18px; border-radius: 6px; }
-
-.section { padding: 112px 0; border-top: 1px solid var(--border); }
-.section-head { display: grid; grid-template-columns: 90px 1fr; gap: 24px; margin-bottom: 64px; align-items: start; }
-.section-num { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; color: var(--accent); padding-top: 10px; }
-.section-title { font-size: clamp(2rem, 4.2vw, 3.2rem); }
-.section-sub { margin-top: 18px; color: var(--text-muted); max-width: 640px; font-size: 1.05rem; }
-.eyebrow { display: inline-block; font-size: 0.72rem; letter-spacing: 0.16em; font-weight: 600; color: var(--accent); text-transform: uppercase; border: 1px solid var(--accent); border-radius: 999px; padding: 6px 14px; }
-.closing { margin-top: 56px; font-size: 1.15rem; font-weight: 500; color: var(--text); max-width: 680px; }
-
-.btn-primary { display: inline-block; background: var(--accent); color: #fff; padding: 15px 28px; border-radius: 6px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: opacity .2s, transform .2s; border: none; cursor: pointer; font-family: inherit; }
-.btn-primary:hover { opacity: .88; transform: translateY(-1px); }
+.lang-switch .lang-active { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+.lang-switch .lang-sep { color: var(--border); }
+.field-error { font-size: 0.8rem; color: #9b2c2c; min-height: 1em; }
+.form-confirm { font-size: 0.9rem; color: var(--text); padding: 16px 18px; border-left: 3px solid var(--accent); background: var(--surface); }
+.field-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav a { font-size: 0.85rem; color: var(--text-muted); transition: color .2s ease; }
+.nav a:hover { color: var(--accent); }
+.nav-mobile { display: none; }
+@media (max-width: 760px) {
+.nav { display: none; }
+.nav-mobile { display: flex; gap: 16px; overflow-x: auto; padding: 0 24px 12px; border-top: 1px solid var(--border); }
+.nav-mobile a { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+.site-header .header-inner { height: 60px; }
+}
 
 /* Hero */
-.hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; background: var(--bg); }
-.hero-label { font-size: 0.78rem; letter-spacing: 0.22em; font-weight: 600; color: var(--accent); }
-.hero-title { font-size: clamp(3rem, 8vw, 6.6rem); letter-spacing: -0.055em; font-weight: 800; margin-top: 28px; max-width: 1040px; line-height: 0.98; }
-.hero-sub { font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--text-muted); margin-top: 36px; max-width: 760px; font-weight: 300; }
-.hero-cta { margin-top: 56px; }
-.scroll-hint { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-muted); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.scroll-hint span.line { width: 1px; height: 40px; background: var(--border); position: relative; overflow: hidden; }
-.scroll-hint span.line::after { content: ""; position: absolute; top: -40%; left: 0; width: 1px; height: 40%; background: var(--accent); animation: drop 2s ease-in-out infinite; }
-@keyframes drop { to { top: 100%; } }
+.hero { min-height: calc(100vh - 68px); display: flex; align-items: center; padding: 96px 0; }
+.hero-pill {
+display: inline-flex; align-items: center; padding: 6px 14px;
+border: 1px solid var(--border); border-radius: 999px;
+font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: var(--accent);
+background: var(--surface);
+}
+.hero h1 {
+font-size: clamp(2.8rem, 7.2vw, 5.6rem);
+font-weight: 800;
+letter-spacing: -0.045em;
+line-height: 1.02;
+margin: 28px 0 28px;
+max-width: 960px;
+}
+.hero-sub { font-size: clamp(1.05rem, 1.8vw, 1.25rem); color: var(--text-muted); max-width: 640px; }
+.btn-hero {
+margin-top: 44px;
+display: inline-flex; align-items: center; gap: 10px;
+padding: 14px 26px; border-radius: 6px;
+background: var(--accent); color: #fff; font-weight: 500; font-size: 0.95rem;
+transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn-hero:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(16,42,67,.18); }
 
-/* Columns */
-.cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--text); }
-.col-item { padding: 36px 28px 0 0; border-right: 1px solid var(--border); padding-left: 28px; }
-.col-item:first-child { padding-left: 0; }
-.col-item:last-child { border-right: none; }
-.col-letter { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; }
-.col-item h3 { margin-top: 18px; }
+/* Fade in */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Stakes */
+.stakes { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--text); }
+.stake { padding: 32px 24px 8px 0; border-bottom: 1px solid var(--border); padding-bottom: 36px; }
+.stake + .stake { padding-left: 24px; border-left: 1px solid var(--border); }
+.stake-letter { font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: .1em; }
+.stake h3 { margin-top: 18px; font-size: 1.15rem; }
+@media (max-width: 900px) {
+.stakes { grid-template-columns: 1fr 1fr; }
+.stake:nth-child(3) { border-left: none; padding-left: 0; }
+.stake:nth-child(n+3) { border-top: none; }
+}
+@media (max-width: 560px) {
+.stakes { grid-template-columns: 1fr; }
+.stake, .stake + .stake { padding-left: 0; border-left: none; }
+}
 
 /* Competitiveness */
-.split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: start; }
-.marker-list { list-style: none; padding: 0; margin: 0; }
-.marker-list li { display: flex; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--border); font-size: 1.05rem; color: var(--text); }
-.marker-list li:first-child { border-top: 1px solid var(--border); }
-.marker-list li::before { content: ""; width: 14px; height: 1px; background: var(--accent); margin-top: 13px; flex-shrink: 0; }
-.emphasis { background: var(--surface); padding: 56px 44px; border-radius: 8px; }
-.emphasis p { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; color: var(--accent); }
+.comp-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: stretch; }
+.bullets { list-style: none; padding: 0; margin: 0; }
+.bullets li {
+position: relative; padding: 18px 0 18px 30px;
+border-bottom: 1px solid var(--border); font-size: 1.02rem; color: var(--text);
+}
+.bullets li::before {
+content: ""; position: absolute; left: 0; top: 27px; width: 14px; height: 1px; background: var(--accent);
+}
+.highlight-panel {
+background: #ebedf0; border-radius: 4px; padding: 48px 40px;
+display: flex; flex-direction: column; justify-content: center;
+}
+.highlight-panel p.big { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; color: var(--accent); }
+@media (max-width: 860px) { .comp-grid { grid-template-columns: 1fr; gap: 32px; } }
 
 /* Method */
-.method-line { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 24px; }
-.method-line::before { content: ""; position: absolute; top: 19px; left: 0; right: 0; height: 1px; background: var(--text); }
-.method-step { position: relative; padding-top: 0; }
-.method-dot { width: 39px; height: 39px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; position: relative; z-index: 1; }
-.method-step h3 { margin-top: 26px; }
-.method-step p { margin-top: 10px; color: var(--text-muted); font-size: 0.95rem; }
+.method { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.method::before {
+content: ""; position: absolute; left: 12px; right: 12px; top: 14px; height: 1px; background: var(--accent); opacity: .35;
+}
+.step { position: relative; padding-right: 24px; }
+.step-dot {
+width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent);
+display: grid; place-items: center; font-size: 0.75rem; font-weight: 600; color: var(--accent); position: relative; z-index: 1;
+}
+.step h3 { margin-top: 24px; font-size: 1.2rem; }
+.step p { margin-top: 10px; color: var(--text-muted); font-size: 0.95rem; }
+@media (max-width: 860px) {
+.method { grid-template-columns: 1fr; gap: 32px; }
+.method::before { top: 0; bottom: 0; left: 13px; right: auto; width: 1px; height: auto; }
+}
 
 /* Gaps */
-.gap-blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--text); }
-.gap-block { padding: 36px 32px 0 0; }
-.gap-block + .gap-block { padding-left: 32px; border-left: 1px solid var(--border); }
-.gap-block p { margin-top: 14px; color: var(--text-muted); font-size: 0.95rem; }
-.dimensions { margin-top: 80px; }
-.dimensions-label { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--accent); margin-bottom: 24px; }
-.dim-grid { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-.dim-item { padding: 26px 18px; font-size: 0.9rem; font-weight: 500; border-right: 1px solid var(--border); background: var(--bg); min-height: 110px; display: flex; flex-direction: column; justify-content: space-between; }
+.gap-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--border); }
+.gap-col { padding: 32px 28px 36px 0; }
+.gap-col + .gap-col { padding-left: 28px; border-left: 1px solid var(--border); }
+.gap-col h3 { font-size: 1.15rem; }
+.gap-col .tag { display: inline-block; margin-top: 12px; font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+.gap-col p { margin-top: 12px; color: var(--text-muted); font-size: 0.95rem; }
+.dimensions { margin-top: 64px; border-top: 1px solid var(--text); padding-top: 28px; }
+.dim-label { font-size: 0.8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.dim-grid { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 24px; border: 1px solid var(--border); background: var(--surface); }
+.dim-item { padding: 22px 16px; font-size: 0.9rem; font-weight: 500; border-right: 1px solid var(--border); min-height: 96px; display: flex; align-items: flex-end; }
 .dim-item:last-child { border-right: none; }
-.dim-item .dim-num { font-size: 0.72rem; color: var(--accent); font-weight: 600; letter-spacing: 0.1em; }
+@media (max-width: 960px) {
+.gap-cols { grid-template-columns: 1fr; }
+.gap-col, .gap-col + .gap-col { padding: 28px 0; border-left: none; border-bottom: 1px solid var(--border); }
+.dim-grid { grid-template-columns: 1fr 1fr; }
+.dim-item { border-bottom: 1px solid var(--border); }
+}
 
 /* Services */
-.services { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--text); }
-.service { padding: 48px 48px 0 0; }
-.service + .service { padding-left: 48px; padding-right: 0; border-left: 1px solid var(--border); }
-.service p.desc { margin-top: 16px; color: var(--text-muted); }
-.service ul { list-style: none; padding: 0; margin: 32px 0 0; }
-.service li { padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 0.97rem; display: flex; gap: 14px; }
-.service li::before { content: ""; width: 10px; height: 1px; background: var(--accent); margin-top: 12px; flex-shrink: 0; }
-.service li:first-child { border-top: 1px solid var(--border); }
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--border); }
+.service { padding: 48px 40px 48px 0; }
+.service + .service { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--border); }
+.service h3 { font-size: 1.5rem; letter-spacing: -0.025em; }
+.service > p { margin-top: 14px; color: var(--text-muted); }
+.service ul { list-style: none; padding: 0; margin: 28px 0 0; }
+.service li { padding: 14px 0; border-top: 1px solid var(--border); font-size: 0.95rem; display: flex; gap: 14px; }
+.service li::before { content: "—"; color: var(--accent); }
+@media (max-width: 860px) {
+.services { grid-template-columns: 1fr; }
+.service, .service + .service { padding: 40px 0; border-left: none; border-top: 1px solid var(--border); }
+}
 
 /* Timeline */
-.timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 16px; }
-.timeline::before { content: ""; position: absolute; top: 8px; left: 0; right: 0; height: 1px; background: var(--border); }
-.milestone { position: relative; padding-top: 44px; }
-.milestone::before { content: ""; position: absolute; top: 0; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
-.milestone.highlight::before { background: var(--accent); }
-.milestone.highlight::after { content: ""; position: absolute; top: 8px; left: 0; width: 100%; height: 3px; background: var(--accent); }
-.milestone .code { font-size: 0.75rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; }
-.milestone .period { font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; }
-.milestone h3 { margin-top: 14px; font-size: 1.1rem; }
-.milestone .deliv { margin-top: 10px; font-size: 0.92rem; color: var(--text-muted); }
-.m4-note { margin-top: 48px; padding: 24px 28px; background: var(--surface); border-left: 3px solid var(--accent); border-radius: 6px; font-size: 0.97rem; }
-.timeline-foot { margin-top: 32px; font-size: 0.85rem; color: var(--text-muted); }
+.timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 16px; }
+.timeline::before { content: ""; position: absolute; top: 12px; left: 0; right: 0; height: 1px; background: var(--border); }
+.milestone { position: relative; padding-top: 48px; }
+.milestone .node { position: absolute; top: 4px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
+.milestone.major .node { background: var(--accent); }
+.milestone.major::after { content: ""; position: absolute; top: 12px; left: 0; right: -16px; height: 3px; background: var(--accent); }
+.milestone code { font-family: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: .08em; color: var(--accent); }
+.milestone .period { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
+.milestone h3 { margin-top: 12px; font-size: 1.02rem; }
+.milestone p { margin-top: 8px; font-size: 0.9rem; color: var(--text-muted); }
+.milestone-note {
+margin-top: 48px; padding: 22px 26px; background: var(--surface); border-left: 3px solid var(--accent);
+font-size: 0.95rem; color: var(--text);
+}
+@media (max-width: 960px) {
+.timeline { grid-template-columns: 1fr; gap: 28px; padding-left: 36px; }
+.timeline::before { top: 0; bottom: 0; left: 8px; right: auto; width: 1px; height: auto; }
+.milestone { padding-top: 0; }
+.milestone .node { left: -36px; top: 2px; }
+.milestone.major::after { top: auto; left: auto; right: auto; width: 3px; height: auto; bottom: -28px; top: 20px; }
+}
 
 /* Value */
-.value-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--text); }
-.value-item { padding: 36px 28px 0 0; }
-.value-item + .value-item { padding-left: 28px; border-left: 1px solid var(--border); }
-.value-item p { margin-top: 14px; color: var(--text-muted); font-size: 0.95rem; }
+.value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--border); }
+.value { padding: 40px 40px 40px 0; border-bottom: 1px solid var(--border); }
+.value:nth-child(even) { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--border); }
+.value h3 { font-size: 1.35rem; }
+.value p { margin-top: 12px; color: var(--text-muted); }
+@media (max-width: 760px) {
+.value-grid { grid-template-columns: 1fr; }
+.value, .value:nth-child(even) { padding: 32px 0; border-left: none; }
+}
 
-/* Differentiators */
-.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; }
-.diff-item { padding: 30px 0; border-bottom: 1px solid var(--border); }
-.diff-item:nth-child(-n+2) { border-top: 1px solid var(--text); }
-.diff-item p { margin-top: 10px; color: var(--text-muted); font-size: 0.95rem; }
+/* Differentials */
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.diff { padding: 26px 0; border-top: 1px solid var(--border); }
+.diff h3 { font-size: 1.05rem; }
+.diff p { margin-top: 8px; color: var(--text-muted); font-size: 0.95rem; }
+@media (max-width: 760px) { .diff-grid { grid-template-columns: 1fr; } }
 
 /* Contexts */
-.context-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-.context-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 30px 24px; display: flex; flex-direction: column; gap: 14px; transition: border-color .25s, transform .25s; }
+.contexts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.context-card {
+background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px;
+display: flex; flex-direction: column; gap: 14px; transition: border-color .3s ease, transform .3s ease;
+}
 .context-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .context-card h3 { font-size: 1.05rem; }
-.context-card .scope { font-size: 0.88rem; color: var(--text-muted); flex-grow: 1; }
-.context-card .focus { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; border-top: 1px solid var(--border); padding-top: 14px; }
-.context-foot { margin-top: 48px; font-size: 1.05rem; font-weight: 500; }
+.context-card .ctx-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+.context-card .ctx-focus { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.contexts-closing { margin-top: 40px; font-weight: 500; font-size: 1.02rem; }
+@media (max-width: 1000px) { .contexts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .contexts { grid-template-columns: 1fr; } }
 
 /* Conditions */
-.conditions { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 72px; align-items: start; }
-.cond-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--text); }
-.cond-list li { display: grid; grid-template-columns: 70px 1fr; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--border); font-size: 1.1rem; font-weight: 500; }
-.cond-list li span.num { color: var(--accent); font-weight: 600; font-size: 0.9rem; padding-top: 4px; }
-.side-highlight { background: var(--accent); color: #fff; border-radius: 8px; padding: 48px 40px; }
-.side-highlight p { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; color: #fff; }
+.conditions { border-top: 1px solid var(--text); }
+.condition {
+display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--border); align-items: baseline;
+}
+.condition .num { font-size: 0.9rem; font-weight: 600; color: var(--accent); letter-spacing: .08em; }
+.condition .txt { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; }
+.conditions-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: start; }
+.side-panel { background: var(--surface); border-left: 3px solid var(--accent); padding: 32px 30px; }
+.side-panel p { font-size: 1.05rem; font-weight: 500; color: var(--text); }
+.side-panel small { display: block; margin-top: 12px; color: var(--text-muted); font-size: 0.85rem; }
+@media (max-width: 860px) { .conditions-layout { grid-template-columns: 1fr; gap: 36px; } }
 
 /* Limits */
-.limits-list { list-style: none; padding: 0; margin: 0; max-width: 860px; }
-.limits-list li { padding: 24px 0; border-bottom: 1px solid var(--border); font-size: 1.05rem; display: flex; gap: 18px; }
-.limits-list li:first-child { border-top: 1px solid var(--text); }
-.limits-list li::before { content: "—"; color: var(--accent); }
+.limits { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+.limits li { padding: 22px 0 22px 36px; border-bottom: 1px solid var(--border); position: relative; font-size: 1.02rem; }
+.limits li::before { content: ""; position: absolute; left: 0; top: 34px; width: 16px; height: 1px; background: var(--accent); }
 
 /* Contact */
-.contact-wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: start; }
-.contact-lead { font-size: 1.1rem; color: var(--text-muted); margin-top: 22px; max-width: 520px; }
-.form { display: flex; flex-direction: column; gap: 22px; margin-top: 40px; }
+.contact-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: start; }
+.contact-form { display: grid; gap: 22px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field label { font-size: 0.85rem; font-weight: 500; color: var(--text); }
-.field .helper { font-size: 0.78rem; color: var(--text-muted); }
-.field input, .field textarea { font-family: inherit; font-size: 0.97rem; padding: 14px 16px; border: 1px solid #BFBFBF; border-radius: 6px; background: #fff; color: var(--text); transition: border-color .2s; }
-.field input:focus, .field textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(16,42,67,0.12); }
-.field input:user-invalid, .field textarea:user-invalid { border-color: #9B1C1C; }
-.field-error { font-size: 0.78rem; color: #9B1C1C; min-height: 1em; }
-.contact-block { border-top: 1px solid var(--text); }
-.contact-row { padding: 26px 0; border-bottom: 1px solid var(--border); }
-.contact-row .label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
-.contact-row a { display: block; margin-top: 8px; font-size: 1.1rem; font-weight: 500; text-decoration: none; color: var(--accent); word-break: break-word; }
-.contact-row a:hover { text-decoration: underline; }
-.validity { margin-top: 28px; font-size: 0.85rem; color: var(--text-muted); }
-
-.site-footer { border-top: 1px solid var(--border); padding: 40px 0; font-size: 0.85rem; color: var(--text-muted); }
-.footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
-.footer-inner a { color: var(--text-muted); text-decoration: none; }
-.footer-inner a:hover { color: var(--accent); }
-.footer-contact { display: flex; gap: 18px; flex-wrap: wrap; }
-
-/* Entry animation */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-
-.toast-hidden { display: none; }
-
-@media (max-width: 960px) {
-  .cols-4, .value-grid { grid-template-columns: 1fr 1fr; }
-  .col-item:nth-child(2n+1), .value-item:nth-child(2n+1) { padding-left: 0; }
-  .col-item:nth-child(2n), .value-item:nth-child(2n) { border-right: none; }
-  .col-item:nth-child(n+3), .value-item:nth-child(n+3) { border-top: 1px solid var(--border); margin-top: 28px; }
-  .split, .conditions, .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
-  .method-line, .timeline { grid-template-columns: 1fr; gap: 40px; }
-  .method-line::before, .timeline::before { display: none; }
-  .method-step, .milestone { padding-top: 0; padding-left: 40px; }
-  .method-dot { position: absolute; left: 0; top: 0; }
-  .milestone::before { left: 0; top: 4px; }
-  .milestone.highlight::after { display: none; }
-  .milestone.highlight { border-left: 3px solid var(--accent); padding-left: 37px; }
-  .gap-blocks { grid-template-columns: 1fr; }
-  .gap-block + .gap-block { padding-left: 0; border-left: none; border-top: 1px solid var(--border); margin-top: 28px; padding-top: 28px; }
-  .dim-grid { grid-template-columns: 1fr 1fr; }
-  .dim-item { border-right: none; border-bottom: 1px solid var(--border); }
-  .services, .diff-grid { grid-template-columns: 1fr; gap: 0; }
-  .service + .service { padding-left: 0; border-left: none; border-top: 1px solid var(--border); margin-top: 40px; padding-top: 0; }
-  .diff-grid { gap: 0; }
-  .diff-item:nth-child(-n+2) { border-top: none; }
-  .diff-item:first-child { border-top: 1px solid var(--text); }
-  .context-grid { grid-template-columns: 1fr 1fr; }
-  .context-card:last-child { grid-column: span 2; }
-  .section-head { grid-template-columns: 1fr; gap: 12px; }
-  .section-num { padding-top: 0; }
-  .side-highlight { padding: 36px 28px; }
+.field-input {
+font: inherit; font-size: 0.95rem; font-weight: 400; color: var(--text);
+background: var(--surface); border: 1px solid #c4cbd4; border-radius: 4px; padding: 12px 14px; transition: border-color .2s ease;
 }
-@media (max-width: 600px) {
-  .section { padding: 84px 0; }
-  .cols-4, .value-grid { grid-template-columns: 1fr; }
-  .col-item, .value-item { padding-left: 0 !important; border-right: none !important; border-top: 1px solid var(--border) !important; margin-top: 0 !important; }
-  .dim-grid { grid-template-columns: 1fr; }
-  .context-grid { grid-template-columns: 1fr; }
-  .context-card:last-child { grid-column: auto; }
-  .emphasis { padding: 36px 26px; }
-  .nav { gap: 14px; }
-  .form-row-btn { width: 100%; }
+.field-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16,42,67,.12); }
+.field-input:user-invalid { border-color: #9b2c2c; }
+textarea.field-input { min-height: 120px; resize: vertical; }
+.helper { font-size: 0.78rem; color: var(--text-muted); }
+.err { font-size: 0.8rem; color: #9b2c2c; min-height: 1em; }
+.btn-submit {
+justify-self: start; padding: 14px 30px; border: none; border-radius: 6px;
+background: var(--accent); color: #fff; font: inherit; font-weight: 500; cursor: pointer;
+transition: transform .25s ease, box-shadow .25s ease;
 }
+.btn-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(16,42,67,.18); }
+.contact-block { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 36px 32px; }
+.contact-block h3 { font-size: 1.1rem; }
+.contact-block p.muted { font-size: 0.88rem; color: var(--text-muted); margin-top: 8px; }
+.contact-row { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--border); margin-top: 18px; font-size: 0.92rem; }
+.contact-row span:first-child { color: var(--text-muted); }
+.contact-row span:last-child { color: var(--accent); font-weight: 500; }
+.validity { margin-top: 24px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 18px; }
+@media (max-width: 860px) { .contact-layout { grid-template-columns: 1fr; gap: 40px; } }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 36px 0; font-size: 0.85rem; color: var(--text-muted); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-right { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-right span { color: var(--accent); }
+
+/* Toast */
+.toast-note { font-size: 0.8rem; }
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { transition: none; opacity: 1; transform: none; }
-  .scroll-hint span.line::after { animation: none; }
+html { scroll-behavior: auto; }
+.reveal { opacity: 1; transform: none; transition: none; }
 }
 </style>
 </head>
 <body>
 
 <header class="site-header">
-  <div class="shell-container header-inner">
-    <a href="#top" class="logo">Risk Mapping and Mitigation</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#method">Method</a>
-      <a href="#services">Services</a>
-      <a href="#timeline">Timeline</a>
-      <a href="#differentiators">Differentiators</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <a href="../index.html" lang="pt-BR" hreflang="pt-BR">PT</a>
-      <span aria-hidden="true">|</span>
-      <a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a>
-    </div>
-  </div>
+<div class="wrap header-inner">
+<a href="#inicio" class="brand-link">
+<!-- O arquivo "logo-nexusdevalor.png" deve estar na MESMA pasta do arquivo HTML. Se a imagem apresentar um retângulo escuro no cabeçalho, significa que o arquivo enviado tem fundo sólido em vez de transparente; nesse caso, substitua-o por uma versão com transparência. -->
+<img src="logo-nexusdevalor.png" alt="Nexus de Valor" class="brand-logo">
+</a>
+<div class="header-right">
+<nav class="nav" aria-label="Navegação principal">
+<a href="#metodo">Método</a>
+<a href="#servicos">Serviços</a>
+<a href="#prazos">Prazos</a>
+<a href="#diferenciais">Diferenciais</a>
+<a href="#contato">Contato</a>
+</nav>
+<div class="lang-switch" role="group" aria-label="Idioma">
+<span class="lang-active" aria-current="true" lang="pt-BR">PT</span>
+<span class="lang-sep" aria-hidden="true">|</span>
+<a href="index-en.html" hreflang="en" lang="en">EN</a>
+</div>
+</div>
+</div>
+<nav class="nav-mobile" aria-label="Navegação móvel">
+<a href="#metodo">Método</a>
+<a href="#servicos">Serviços</a>
+<a href="#prazos">Prazos</a>
+<a href="#diferenciais">Diferenciais</a>
+<a href="#contato">Contato</a>
+</nav>
 </header>
 
-<main id="top">
+<main>
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="shell-container" style="position: relative; width: 100%;">
-    <span class="hero-label reveal">STRATEGY AND EXPOSURE</span>
-    <h1 id="hero-title" class="hero-title reveal">Risk is not peripheral. It is part of the strategy.</h1>
-    <p class="hero-sub reveal">Risk mapping and mitigation consulting for companies that need to decide with clarity, negotiate better and grow with confidence.</p>
-    <div class="hero-cta reveal">
-      <a href="#contact" class="btn-primary">Schedule a diagnostic conversation</a>
-    </div>
-  </div>
-  <a href="#what-is-at-stake" class="scroll-hint" aria-label="Scroll to the next section"><span class="line"></span>SCROLL</a>
+<section class="hero" id="inicio">
+<div class="wrap">
+<span class="hero-pill">ESTRATÉGIA E EXPOSIÇÃO</span>
+<h1>Risco não é acessório. É parte da estratégia.</h1>
+<p class="hero-sub">Consultoria em mapeamento e mitigação de riscos para empresas que precisam decidir com clareza, negociar melhor e crescer com segurança.</p>
+<a href="#contato" class="btn-hero">Agendar conversa de diagnóstico <span aria-hidden="true">→</span></a>
+</div>
 </section>
 
-<section class="section" id="what-is-at-stake" aria-labelledby="stake-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">01</span>
-      <div>
-        <h2 id="stake-title" class="section-title">When exposure is not mapped</h2>
-      </div>
-    </div>
-    <div class="cols-4">
-      <div class="col-item reveal">
-        <span class="col-letter">A</span>
-        <h3>Regulatory exposure</h3>
-      </div>
-      <div class="col-item reveal">
-        <span class="col-letter">B</span>
-        <h3>Loss of licenses</h3>
-      </div>
-      <div class="col-item reveal">
-        <span class="col-letter">C</span>
-        <h3>Contract disruption</h3>
-      </div>
-      <div class="col-item reveal">
-        <span class="col-letter">D</span>
-        <h3>Reputation damage and operational interruption</h3>
-      </div>
-    </div>
-    <p class="closing reveal">These are not isolated issues. They are fronts of business consequence.</p>
-  </div>
+<section class="section" id="exposicao">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">01</div>
+<div>
+<div class="eyebrow-label">O que está em jogo</div>
+<h2 class="section-title" style="margin-top:12px">Quando a exposição não é mapeada</h2>
+</div>
+</div>
+<div class="stakes reveal">
+<div class="stake">
+<div class="stake-letter">A</div>
+<h3>Exposição regulatória</h3>
+</div>
+<div class="stake">
+<div class="stake-letter">B</div>
+<h3>Perda de licenças</h3>
+</div>
+<div class="stake">
+<div class="stake-letter">C</div>
+<h3>Ruptura de contratos</h3>
+</div>
+<div class="stake">
+<div class="stake-letter">D</div>
+<h3>Desgaste de imagem e interrupção da operação</h3>
+</div>
+</div>
+<p class="closing reveal">Não são temas isolados. São frentes de consequência para o negócio.</p>
+</div>
 </section>
 
-<section class="section" id="competitiveness" aria-labelledby="competitive-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">02</span>
-      <div>
-        <h2 id="competitive-title" class="section-title">Preparation becomes an operational requirement.</h2>
-      </div>
-    </div>
-    <div class="split">
-      <ul class="marker-list reveal">
-        <li>Allocate effort and investment with criteria</li>
-        <li>Sustain positions in negotiations with clients, regulators and investors</li>
-        <li>Anticipate requirements instead of reacting to them</li>
-        <li>Meet B2B client requirements and access-to-capital conditions</li>
-      </ul>
-      <div class="emphasis reveal">
-        <p>Preparation is no longer a differentiator — it is an operational requirement.</p>
-      </div>
-    </div>
-    <p class="closing reveal">Well-understood risk supports competitiveness.</p>
-  </div>
+<section class="section" id="competitividade">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">02</div>
+<div>
+<div class="eyebrow-label">Competitividade</div>
+<h2 class="section-title" style="margin-top:12px">Preparação vira requisito operacional.</h2>
+</div>
+</div>
+<div class="comp-grid reveal">
+<ul class="bullets">
+<li>Alocar esforço e investimento com critério</li>
+<li>Sustentar posições em negociação com clientes, reguladores e investidores</li>
+<li>Antecipar exigências, em vez de reagir a elas</li>
+<li>Atender exigências de clientes B2B e de acesso a capital</li>
+</ul>
+<div class="highlight-panel">
+<p class="big">A preparação deixa de ser diferencial e passa a ser requisito operacional.</p>
+</div>
+</div>
+<p class="closing reveal">Risco bem compreendido apoia a competitividade.</p>
+</div>
 </section>
 
-<section class="section" id="method" aria-labelledby="method-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">03</span>
-      <div>
-        <span class="eyebrow">Method</span>
-        <h2 id="method-title" class="section-title" style="margin-top: 22px;">Four interlinked movements.</h2>
-      </div>
-    </div>
-    <div class="method-line">
-      <div class="method-step reveal">
-        <div class="method-dot">1</div>
-        <h3>Map</h3>
-        <p>Identify what exposes the operation</p>
-      </div>
-      <div class="method-step reveal">
-        <div class="method-dot">2</div>
-        <h3>Prioritize</h3>
-        <p>Separate the critical from the noise</p>
-      </div>
-      <div class="method-step reveal">
-        <div class="method-dot">3</div>
-        <h3>Mitigate</h3>
-        <p>A plan with owners, deadlines and indicators</p>
-      </div>
-      <div class="method-step reveal">
-        <div class="method-dot">4</div>
-        <h3>Sustain</h3>
-        <p>Governance that does not depend on permanent external follow-up</p>
-      </div>
-    </div>
-    <p class="closing reveal">Each movement prepares the next.</p>
-  </div>
+<section class="section" id="metodo">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">03</div>
+<div>
+<div class="eyebrow-label">Método</div>
+<h2 class="section-title" style="margin-top:12px">Quatro movimentos encadeados</h2>
+</div>
+</div>
+<div class="method reveal">
+<div class="step">
+<div class="step-dot">1</div>
+<h3>Mapear</h3>
+<p>Identificar o que expõe a operação</p>
+</div>
+<div class="step">
+<div class="step-dot">2</div>
+<h3>Priorizar</h3>
+<p>Separar o crítico do ruído</p>
+</div>
+<div class="step">
+<div class="step-dot">3</div>
+<h3>Mitigar</h3>
+<p>Plano com responsáveis, prazos e indicadores</p>
+</div>
+<div class="step">
+<div class="step-dot">4</div>
+<h3>Sustentar</h3>
+<p>Governança que não depende de acompanhamento externo permanente</p>
+</div>
+</div>
+<p class="closing reveal">Cada movimento prepara o seguinte.</p>
+</div>
 </section>
 
-<section class="section" id="system" aria-labelledby="system-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">04</span>
-      <div>
-        <h2 id="system-title" class="section-title">Isolated movements leave gaps.</h2>
-        <p class="section-sub">Why the system must close as one integrated cycle.</p>
-      </div>
-    </div>
-    <div class="gap-blocks">
-      <div class="gap-block reveal">
-        <h3>Mapping without a plan</h3>
-        <p>A report that sits on a shelf.</p>
-      </div>
-      <div class="gap-block reveal">
-        <h3>Plan without mapping</h3>
-        <p>Treats symptoms and leaves the cause intact.</p>
-      </div>
-      <div class="gap-block reveal">
-        <h3>Governance without prioritization</h3>
-        <p>Bureaucracy with no practical effect.</p>
-      </div>
-    </div>
-    <div class="dimensions reveal">
-      <p class="dimensions-label">The integrated view covers seven dimensions</p>
-      <div class="dim-grid">
-        <div class="dim-item"><span class="dim-num">01</span>Regulatory and licensing</div>
-        <div class="dim-item"><span class="dim-num">02</span>Operational</div>
-        <div class="dim-item"><span class="dim-num">03</span>Socio-environmental and territorial</div>
-        <div class="dim-item"><span class="dim-num">04</span>Governance</div>
-        <div class="dim-item"><span class="dim-num">05</span>Reputational</div>
-        <div class="dim-item"><span class="dim-num">06</span>Contracts and supply chain</div>
-        <div class="dim-item"><span class="dim-num">07</span>People and leadership</div>
-      </div>
-    </div>
-  </div>
+<section class="section" id="sistema">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">04</div>
+<div>
+<div class="eyebrow-label">Por que o sistema precisa fechar</div>
+<h2 class="section-title" style="margin-top:12px">Movimentos isolados deixam lacunas.</h2>
+</div>
+</div>
+<div class="gap-cols reveal">
+<div class="gap-col">
+<h3>Mapeamento sem plano</h3>
+<span class="tag">Relatório de gaveta</span>
+<p>Diagnóstico que descreve a exposição, mas não se converte em ações com responsáveis.</p>
+</div>
+<div class="gap-col">
+<h3>Plano sem mapeamento</h3>
+<span class="tag">Trata sintomas e deixa a causa intacta</span>
+<p>Ações desenhadas sem visão da exposição real tendem a atacar o que é visível, não o que é relevante.</p>
+</div>
+<div class="gap-col">
+<h3>Governança sem priorização</h3>
+<span class="tag">Burocracia sem efeito prático</span>
+<p>Ritos e formulários sem critério de prioridade consomem atenção sem reduzir a exposição.</p>
+</div>
+</div>
+<div class="dimensions reveal">
+<div class="dim-label">O olhar integrado percorre sete dimensões</div>
+<div class="dim-grid">
+<div class="dim-item">Regulatória e licenciamento</div>
+<div class="dim-item">Operacional</div>
+<div class="dim-item">Socioambiental e territorial</div>
+<div class="dim-item">Governança</div>
+<div class="dim-item">Reputacional</div>
+<div class="dim-item">Contratos e cadeia de suprimentos</div>
+<div class="dim-item">Pessoas e liderança</div>
+</div>
+</div>
+</div>
 </section>
 
-<section class="section" id="services" aria-labelledby="services-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">05</span>
-      <div>
-        <h2 id="services-title" class="section-title">Services</h2>
-      </div>
-    </div>
-    <div class="services">
-      <article class="service reveal">
-        <h3>Risk mapping</h3>
-        <p class="desc">Identify, describe and classify exposures; assess likelihood and impact; organize by priority.</p>
-        <ul>
-          <li>Executive briefing with risk and opportunity hypotheses</li>
-          <li>Risk matrix</li>
-          <li>Stakeholder map</li>
-          <li>Prioritization of work fronts</li>
-          <li>Diagnostic report</li>
-          <li>Presentation of results to leadership</li>
-        </ul>
-      </article>
-      <article class="service reveal">
-        <h3>Risk mitigation</h3>
-        <p class="desc">Build a viable plan with priorities, named owners, realistic deadlines and indicators.</p>
-        <ul>
-          <li>Action plan in short cycles with verifiable deliveries</li>
-          <li>Governance structure</li>
-          <li>Indicators and monitoring dashboard</li>
-          <li>Stakeholder engagement plan</li>
-          <li>Preparedness for critical situations</li>
-          <li>Course correction based on indicators</li>
-        </ul>
-      </article>
-    </div>
-  </div>
+<section class="section" id="servicos">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">05</div>
+<div>
+<div class="eyebrow-label">Serviços</div>
+<h2 class="section-title" style="margin-top:12px">Duas frentes, um único fio condutor</h2>
+</div>
+</div>
+<div class="services reveal">
+<div class="service">
+<h3>Mapeamento de riscos</h3>
+<p>Identificar, descrever e classificar exposições; avaliar probabilidade e impacto; organizar por prioridade.</p>
+<ul>
+<li>Briefing executivo com hipóteses de risco e oportunidade</li>
+<li>Matriz de riscos</li>
+<li>Mapa de stakeholders</li>
+<li>Priorização das frentes</li>
+<li>Relatório de diagnóstico</li>
+<li>Apresentação dos resultados à liderança</li>
+</ul>
+</div>
+<div class="service">
+<h3>Mitigação de riscos</h3>
+<p>Construir um plano viável, com prioridades, responsáveis nomeados, prazos realistas e indicadores.</p>
+<ul>
+<li>Plano de ação em ciclos curtos, com entregas verificáveis</li>
+<li>Estrutura de governança</li>
+<li>Indicadores e painel de acompanhamento</li>
+<li>Plano de engajamento de stakeholders</li>
+<li>Preparação para situações críticas</li>
+<li>Ajuste de curso a partir dos indicadores</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 
-<section class="section" id="timeline" aria-labelledby="timeline-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">06</span>
-      <div>
-        <h2 id="timeline-title" class="section-title">Six weeks. Verifiable milestones.</h2>
-      </div>
-    </div>
-    <div class="timeline">
-      <div class="milestone reveal">
-        <span class="code">M1</span>
-        <p class="period">Week 1</p>
-        <h3>Alignment</h3>
-        <p class="deliv">Executive briefing</p>
-      </div>
-      <div class="milestone reveal">
-        <span class="code">M2</span>
-        <p class="period">Weeks 2 and 3</p>
-        <h3>Evidence</h3>
-        <p class="deliv">Evidence dossier</p>
-      </div>
-      <div class="milestone reveal">
-        <span class="code">M3</span>
-        <p class="period">Week 4</p>
-        <h3>Prioritization</h3>
-        <p class="deliv">Work fronts validated by the sponsor</p>
-      </div>
-      <div class="milestone highlight reveal">
-        <span class="code">M4</span>
-        <p class="period">Week 5</p>
-        <h3>Diagnostic</h3>
-        <p class="deliv">Report, risk matrix and stakeholder map, with one revision round</p>
-      </div>
-      <div class="milestone reveal">
-        <span class="code">M5</span>
-        <p class="period">Week 6</p>
-        <h3>Planning</h3>
-        <p class="deliv">Action plan</p>
-      </div>
-    </div>
-    <div class="m4-note reveal">
-      <strong>M4</strong> is also a client decision point: proceed to planning, adjust scope, or close at the diagnostic.
-    </div>
-    <p class="timeline-foot reveal">Reference timelines, counted from acceptance and from the provision of documents and interview schedule.</p>
-  </div>
+<section class="section" id="prazos">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">06</div>
+<div>
+<div class="eyebrow-label">Prazos e marcos</div>
+<h2 class="section-title" style="margin-top:12px">Seis semanas. Marcos verificáveis.</h2>
+</div>
+</div>
+<div class="timeline reveal">
+<div class="milestone">
+<span class="node"></span>
+<code>M1</code>
+<div class="period">Semana 1</div>
+<h3>Alinhamento</h3>
+<p>Briefing executivo</p>
+</div>
+<div class="milestone">
+<span class="node"></span>
+<code>M2</code>
+<div class="period">Semanas 2 e 3</div>
+<h3>Evidências</h3>
+<p>Dossiê de evidências</p>
+</div>
+<div class="milestone">
+<span class="node"></span>
+<code>M3</code>
+<div class="period">Semana 4</div>
+<h3>Priorização</h3>
+<p>Frentes validadas pelo patrocinador</p>
+</div>
+<div class="milestone major">
+<span class="node"></span>
+<code>M4</code>
+<div class="period">Semana 5</div>
+<h3>Diagnóstico</h3>
+<p>Relatório, matriz de riscos e mapa de stakeholders, com uma rodada de ajuste</p>
+</div>
+<div class="milestone">
+<span class="node"></span>
+<code>M5</code>
+<div class="period">Semana 6</div>
+<h3>Planejamento</h3>
+<p>Plano de ação</p>
+</div>
+</div>
+<div class="milestone-note reveal">M4 é também um ponto de decisão do cliente: seguir para o planejamento, ajustar o escopo ou encerrar no diagnóstico.</div>
+<p class="note reveal">Prazos referenciais, contados a partir do aceite e da disponibilização de documentos e agenda.</p>
+</div>
 </section>
 
-<section class="section" id="value" aria-labelledby="value-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">07</span>
-      <div>
-        <h2 id="value-title" class="section-title">Four dimensions of value.</h2>
-      </div>
-    </div>
-    <div class="value-grid">
-      <div class="value-item reveal">
-        <h3>Risk</h3>
-        <p>Fewer enforcement actions; greater security for licenses and contracts</p>
-      </div>
-      <div class="value-item reveal">
-        <h3>Reputation</h3>
-        <p>A coherent and sustainable narrative; less noise; consistent words and practice</p>
-      </div>
-      <div class="value-item reveal">
-        <h3>Governance</h3>
-        <p>Policies and indicators actually in use; clear roles; realistic priorities</p>
-      </div>
-      <div class="value-item reveal">
-        <h3>Efficiency</h3>
-        <p>Investment focused on the highest-impact actions, with defined deadlines and responsibilities</p>
-      </div>
-    </div>
-  </div>
+<section class="section" id="valor">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">07</div>
+<div>
+<div class="eyebrow-label">Valor esperado</div>
+<h2 class="section-title" style="margin-top:12px">Quatro dimensões de valor.</h2>
+</div>
+</div>
+<div class="value-grid reveal">
+<div class="value">
+<h3>Risco</h3>
+<p>Menos autuações; maior segurança de licenças e contratos</p>
+</div>
+<div class="value">
+<h3>Reputação</h3>
+<p>Narrativa coerente e sustentável; menos ruído; discurso e prática consistentes</p>
+</div>
+<div class="value">
+<h3>Governança</h3>
+<p>Políticas e indicadores em uso; papéis claros; prioridades realistas</p>
+</div>
+<div class="value">
+<h3>Eficiência</h3>
+<p>Investimento focado nas ações de maior impacto, com prazos e responsabilidades definidos</p>
+</div>
+</div>
+</div>
 </section>
 
-<section class="section" id="differentiators" aria-labelledby="diff-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">08</span>
-      <div>
-        <h2 id="diff-title" class="section-title">Differentiators</h2>
-      </div>
-    </div>
-    <div class="diff-grid">
-      <div class="diff-item reveal">
-        <h3>Integrated view</h3>
-        <p>Risk, reputation, governance, operations and processes as one system</p>
-      </div>
-      <div class="diff-item reveal">
-        <h3>Experience in sensitive and regulated sectors</h3>
-      </div>
-      <div class="diff-item reveal">
-        <h3>Method</h3>
-        <p>Diagnostics based on public, sectoral and internal data, structured investigation guides and prioritization matrices</p>
-      </div>
-      <div class="diff-item reveal">
-        <h3>Independence</h3>
-        <p>Audits and certifications always by independent bodies; whoever implements does not verify</p>
-      </div>
-      <div class="diff-item reveal">
-        <h3>Partner network</h3>
-        <p>Environmental and regulatory law, certification, crisis management, communications, technology and data</p>
-      </div>
-      <div class="diff-item reveal">
-        <h3>Language</h3>
-        <p>Technical and regulatory topics translated into concrete business consequences</p>
-      </div>
-    </div>
-  </div>
+<section class="section" id="diferenciais">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">08</div>
+<div>
+<div class="eyebrow-label">Diferenciais</div>
+<h2 class="section-title" style="margin-top:12px">Por que trabalhar conosco</h2>
+</div>
+</div>
+<div class="diff-grid reveal">
+<div class="diff">
+<h3>Leitura integrada</h3>
+<p>Riscos, reputação, governança, operação e processos como um mesmo sistema</p>
+</div>
+<div class="diff">
+<h3>Experiência em setores sensíveis e regulados</h3>
+</div>
+<div class="diff">
+<h3>Método</h3>
+<p>Diagnóstico com dados públicos, setoriais e internos, roteiros estruturados de investigação e matrizes de priorização</p>
+</div>
+<div class="diff">
+<h3>Independência</h3>
+<p>Auditorias e certificações sempre por organismos independentes; quem implanta não verifica</p>
+</div>
+<div class="diff">
+<h3>Rede de parceiros</h3>
+<p>Direito ambiental e regulatório, certificação, gestão de crise, comunicação, tecnologia e dados</p>
+</div>
+<div class="diff">
+<h3>Linguagem</h3>
+<p>Temas técnicos e regulatórios traduzidos em consequência concreta de negócio</p>
+</div>
+</div>
+</div>
 </section>
 
-<section class="section" id="contexts" aria-labelledby="contexts-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">09</span>
-      <div>
-        <h2 id="contexts-title" class="section-title">Context defines the predominant exposure.</h2>
-      </div>
-    </div>
-    <div class="context-grid">
-      <article class="context-card reveal">
-        <h3>Regulated industrial SMEs</h3>
-        <p class="scope">Food, beverages, agro-industry, chemicals, plastics and packaging, forestry and tobacco</p>
-        <span class="focus">Compliance and licensing</span>
-      </article>
-      <article class="context-card reveal">
-        <h3>Sensitive territorial operations</h3>
-        <p class="scope">Cerrado, Amazon and Atlantic Forest</p>
-        <span class="focus">Socio-environmental and reputational</span>
-      </article>
-      <article class="context-card reveal">
-        <h3>Cooperatives, family businesses and scale-ups raising capital</h3>
-        <p class="scope">Organisations preparing for growth, investment or new governance structures</p>
-        <span class="focus">Governance and disclosure</span>
-      </article>
-      <article class="context-card reveal">
-        <h3>Partnerships with civil society organisations</h3>
-        <p class="scope">Collaborations that require shared commitments and transparent processes</p>
-        <span class="focus">Reputational alignment and partnership governance</span>
-      </article>
-      <article class="context-card reveal">
-        <h3>B2B startups in structuring phase</h3>
-        <p class="scope">Early-stage companies defining processes, contracts and internal controls</p>
-        <span class="focus">Contractual and governance risk proportional to size</span>
-      </article>
-    </div>
-    <p class="context-foot reveal">The starting point is the organisation's concrete exposure.</p>
-  </div>
+<section class="section" id="contextos">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">09</div>
+<div>
+<div class="eyebrow-label">Contextos de atuação</div>
+<h2 class="section-title" style="margin-top:12px">O contexto define a exposição predominante.</h2>
+</div>
+</div>
+<div class="contexts reveal">
+<article class="context-card">
+<h3>PMEs industriais reguladas</h3>
+<p class="ctx-desc">Alimentos, bebidas, agroindústria, químicos, plásticos e embalagens, florestal e fumo</p>
+<span class="ctx-focus">Conformidade e licenciamento</span>
+</article>
+<article class="context-card">
+<h3>Operação territorial sensível</h3>
+<p class="ctx-desc">Cerrado, Amazônia e Mata Atlântica</p>
+<span class="ctx-focus">Socioambiental e reputacional</span>
+</article>
+<article class="context-card">
+<h3>Cooperativas, negócios familiares e scale-ups em captação</h3>
+<span class="ctx-focus">Governança e disclosure</span>
+</article>
+<article class="context-card">
+<h3>Parcerias com organizações da sociedade civil</h3>
+<span class="ctx-focus">Alinhamento reputacional e governança de parceria</span>
+</article>
+<article class="context-card">
+<h3>Startups B2B em estruturação</h3>
+<span class="ctx-focus">Contratual e governança proporcional ao porte</span>
+</article>
+</div>
+<p class="contexts-closing reveal">O ponto de partida é a exposição concreta da organização.</p>
+</div>
 </section>
 
-<section class="section" id="conditions" aria-labelledby="conditions-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">10</span>
-      <div>
-        <h2 id="conditions-title" class="section-title">Four conditions.</h2>
-        <p class="section-sub">When it makes sense to move forward.</p>
-      </div>
-    </div>
-    <div class="conditions">
-      <ol class="cond-list" style="list-style: none;">
-        <li class="reveal"><span class="num">01</span><span>Identifiable relevant exposure</span></li>
-        <li class="reveal"><span class="num">02</span><span>Accessible decision-maker, with sponsorship at manager level or above</span></li>
-        <li class="reveal"><span class="num">03</span><span>A trigger event with a date that makes the topic urgent</span></li>
-        <li class="reveal"><span class="num">04</span><span>Disposition to execute</span></li>
-      </ol>
-      <aside class="side-highlight reveal">
-        <p>Without the disposition to execute, mapping is possible — mitigation is not.</p>
-      </aside>
-    </div>
-  </div>
+<section class="section" id="condicoes">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">10</div>
+<div>
+<div class="eyebrow-label">Quando faz sentido avançar</div>
+<h2 class="section-title" style="margin-top:12px">Quatro condições.</h2>
+</div>
+</div>
+<div class="conditions-layout reveal">
+<div class="conditions">
+<div class="condition"><span class="num">01</span><span class="txt">Exposição relevante identificável</span></div>
+<div class="condition"><span class="num">02</span><span class="txt">Decisor acessível, com patrocínio em nível de gerência ou acima</span></div>
+<div class="condition"><span class="num">03</span><span class="txt">Evento-gatilho com data que torna o tema urgente</span></div>
+<div class="condition"><span class="num">04</span><span class="txt">Disposição para executar</span></div>
+</div>
+<aside class="side-panel">
+<p>Sem disposição para executar, cabe mapeamento — mas não mitigação.</p>
+</aside>
+</div>
+</div>
 </section>
 
-<section class="section" id="limits" aria-labelledby="limits-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">11</span>
-      <div>
-        <h2 id="limits-title" class="section-title">Transparency from the outset.</h2>
-        <p class="section-sub">Declared limits of the engagement.</p>
-      </div>
-    </div>
-    <ul class="limits-list">
-      <li class="reveal">Does not replace audits or certifications, which require an independent third party</li>
-      <li class="reveal">Does not replace legal opinions, issued by a qualified professional</li>
-      <li class="reveal">Mitigation requires client co-responsibility, as the organisation executes the plan</li>
-      <li class="reveal">Timelines depend on the client's schedule and on third-party availability for interviews</li>
-    </ul>
-  </div>
+<section class="section" id="limites">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">11</div>
+<div>
+<div class="eyebrow-label">Limites declarados</div>
+<h2 class="section-title" style="margin-top:12px">Transparência desde o início.</h2>
+</div>
+</div>
+<ul class="limits reveal">
+<li>Não substitui auditorias nem certificações, que exigem terceira parte independente</li>
+<li>Não substitui parecer jurídico, emitido por profissional habilitado</li>
+<li>A mitigação exige corresponsabilidade do cliente, que executa o plano</li>
+<li>Prazos dependem da agenda do cliente e da disponibilidade de terceiros para as entrevistas</li>
+</ul>
+</div>
 </section>
 
-<section class="section" id="contact" aria-labelledby="contact-title">
-  <div class="shell-container">
-    <div class="section-head reveal">
-      <span class="section-num">12</span>
-      <div>
-        <h2 id="contact-title" class="section-title">The work begins with a conversation.</h2>
-        <p class="contact-lead">Understanding the needs and designing a scope that fits your organisation's reality.</p>
-      </div>
-    </div>
-    <div class="contact-wrap">
-      <div class="reveal">
-        <!-- FORM SUBMISSION POINT: this is the single place to connect a real submission endpoint (form service or backend). Replace the mailto-based send in the script below with a POST request to your endpoint. Until then, submission works by opening the visitor's email client with the message ready. -->
-        <form id="contact-form" class="form" novalidate>
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your full name">
-            <span class="helper">As you would like to be addressed.</span>
-            <span class="field-error" data-error-for="f-name"></span>
-          </div>
-          <div class="field">
-            <label for="f-company">Company</label>
-            <input id="f-company" name="company" type="text" autocomplete="organization" required minlength="2" placeholder="Organisation name">
-            <span class="helper">The legal or trading name of your organisation.</span>
-            <span class="field-error" data-error-for="f-company"></span>
-          </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="name@company.com">
-            <span class="helper">We will reply to this address.</span>
-            <span class="field-error" data-error-for="f-email"></span>
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone</label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+55 11 00000-0000">
-            <span class="helper">Optional. Include the country code.</span>
-            <span class="field-error" data-error-for="f-phone"></span>
-          </div>
-          <div class="field">
-            <label for="f-message">Message</label>
-            <textarea id="f-message" name="message" rows="5" required minlength="10" placeholder="Briefly describe the context and the exposure you want to understand."></textarea>
-            <span class="helper">At least 10 characters.</span>
-            <span class="field-error" data-error-for="f-message"></span>
-          </div>
-          <div>
-            <button type="submit" class="btn-primary form-row-btn">Send</button>
-          </div>
-          <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
-        </form>
-      </div>
-      <div class="reveal">
-        <div class="contact-block">
-          <div class="contact-row">
-            <span class="label">Email</span>
-            <a href="mailto:fmg.nexus@outlook.com">fmg.nexus@outlook.com</a>
-          </div>
-          <div class="contact-row">
-            <span class="label">Phone</span>
-            <a href="tel:+5511973683101">+55 11 97368-3101</a>
-          </div>
-          <div class="contact-row">
-            <span class="label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/flaviogoulart" target="_blank" rel="noopener noreferrer">linkedin.com/in/flaviogoulart</a>
-          </div>
-        </div>
-        <p class="validity">Proposals are valid for 15 days from issuance, with the timeline subject to available scheduling.</p>
-      </div>
-    </div>
-  </div>
+<section class="section" id="contato">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">12</div>
+<div>
+<div class="eyebrow-label">Contato</div>
+<h2 class="section-title" style="margin-top:12px">O trabalho começa por uma conversa.</h2>
+<p class="section-sub">Compreender as necessidades e desenhar um escopo aderente à realidade da sua organização.</p>
+</div>
+</div>
+<div class="contact-layout reveal">
+<!-- PONTO ÚNICO DE INTEGRAÇÃO: para conectar um endpoint de envio real (serviço de formulário ou backend), substitua a função enviarPorEmail() no script abaixo por uma requisição POST ao endpoint. Enquanto isso, o envio ocorre pela abertura do cliente de e-mail com a mensagem pronta. -->
+<form class="contact-form" id="contactForm" novalidate>
+<div class="field">
+<label for="nome">Nome</label>
+<input class="field-input" id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="err-nome" placeholder="Seu nome completo">
+<span class="field-error" id="err-nome" data-err-for="nome" aria-live="polite"></span>
+</div>
+<div class="field">
+<label for="empresa">Empresa</label>
+<input class="field-input" id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Razão social ou nome fantasia">
+<span class="helper">Informe a empresa que será objeto do diagnóstico.</span>
+</div>
+<div class="field">
+<label for="email">E-mail</label>
+<input class="field-input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" placeholder="nome@empresa.com.br">
+<span class="field-error" id="err-email" data-err-for="email" aria-live="polite"></span>
+</div>
+<div class="field">
+<label for="telefone">Telefone</label>
+<input class="field-input" id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000">
+<span class="helper">Opcional. Usado apenas para agendar a conversa.</span>
+</div>
+<div class="field">
+<label for="mensagem">Mensagem</label>
+<textarea class="field-input" id="mensagem" name="mensagem" required aria-describedby="err-mensagem" placeholder="Conte brevemente o contexto e o evento que motivou o contato."></textarea>
+<span class="helper">Uma ou duas frases já ajudam a preparar a conversa.</span>
+<span class="field-error" id="err-mensagem" data-err-for="mensagem" aria-live="polite"></span>
+</div>
+<button type="submit" class="btn-submit">Enviar</button>
+<p class="form-confirm" id="formConfirm" role="status" hidden></p>
+</form>
+<aside class="contact-block">
+<h3>Canais de contato</h3>
+<p class="muted">Espaços reservados para preenchimento.</p>
+<div class="contact-row"><span>E-mail</span><a href="mailto:fmg.nexus@outlook.com">fmg.nexus@outlook.com</a></div>
+<div class="contact-row"><span>Telefone</span><a href="tel:+5511973683101">+55 11 97368-3101</a></div>
+<div class="contact-row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/flaviogoulart">linkedin.com/in/flaviogoulart</a></div>
+<p class="validity">Proposta válida por 15 dias a partir da emissão, com cronograma sujeito à agenda disponível.</p>
+</aside>
+</div>
+</div>
 </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="shell-container footer-inner">
-    <div>
-      <strong style="color: var(--text);">Risk Mapping and Mitigation</strong>
-      <div style="margin-top: 6px;">© 2026 — All rights reserved</div>
-    </div>
-    <div class="footer-contact">
-      <a href="mailto:fmg.nexus@outlook.com">fmg.nexus@outlook.com</a>
-      <span aria-hidden="true">·</span>
-      <a href="tel:+5511973683101">+55 11 97368-3101</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://www.linkedin.com/in/flaviogoulart" target="_blank" rel="noopener noreferrer">linkedin.com/in/flaviogoulart</a>
-    </div>
-  </div>
+<div class="wrap footer-inner">
+<div>Consultoria em Mapeamento e Mitigação de Riscos</div>
+<div class="footer-right">
+<a href="mailto:fmg.nexus@outlook.com">fmg.nexus@outlook.com</a>
+<a href="tel:+5511973683101">+55 11 97368-3101</a>
+<a href="https://www.linkedin.com/in/flaviogoulart">linkedin.com/in/flaviogoulart</a>
+</div>
+</div>
+<div class="wrap" style="margin-top:20px">© 2026 — Todos os direitos reservados</div>
 </footer>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('visible'); });
-  }
+const items = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+const io = new IntersectionObserver(function (entries) {
+entries.forEach(function (entry) {
+if (entry.isIntersecting) {
+entry.target.classList.add('in');
+io.unobserve(entry.target);
+}
+});
+}, { threshold: 0.12 });
+items.forEach(function (node) { io.observe(node); });
+} else {
+items.forEach(function (node) { node.classList.add('in'); });
+}
 
-  var form = document.getElementById('contact-form');
-  var fields = ['f-name', 'f-company', 'f-email', 'f-phone', 'f-message'];
+const form = document.getElementById('contactForm');
+const confirmEl = document.getElementById('formConfirm');
+const rules = {
+nome: function (v) { return v.trim().length >= 2 ? '' : 'Informe seu nome.'; },
+email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Informe um e-mail válido.'; },
+mensagem: function (v) { return v.trim().length > 0 ? '' : 'Escreva uma mensagem.'; }
+};
 
-  function showError(id, message) {
-    var input = document.getElementById(id);
-    var err = document.querySelector('[data-error-for="' + id + '"]');
-    if (err) err.textContent = message || '';
-    if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
-  }
+function validateField(input) {
+const rule = rules[input.name];
+if (!rule) return true;
+const msg = rule(input.value);
+const errEl = form.querySelector('[data-err-for="' + input.name + '"]');
+if (errEl) errEl.textContent = msg;
+input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+return !msg;
+}
 
-  function validateField(id) {
-    var input = document.getElementById(id);
-    if (!input) return true;
-    var value = input.value.trim();
-    var message = '';
-    if (input.hasAttribute('required') && !value) {
-      message = 'This field is required.';
-    } else if (id === 'f-name' && value && value.length < 2) {
-      message = 'Please enter at least 2 characters.';
-    } else if (id === 'f-company' && value && value.length < 2) {
-      message = 'Please enter at least 2 characters.';
-    } else if (id === 'f-email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-      message = 'Please enter a valid email address.';
-    } else if (id === 'f-phone' && value && !/^[+()\d\s-]{8,}$/.test(value)) {
-      message = 'Please enter a valid phone number.';
-    } else if (id === 'f-message' && value && value.length < 10) {
-      message = 'Please write at least 10 characters.';
-    }
-    showError(id, message);
-    return !message;
-  }
+form.querySelectorAll('input[name], textarea[name]').forEach(function (input) {
+input.addEventListener('blur', function () { validateField(input); });
+});
 
-  fields.forEach(function (id) {
-    var input = document.getElementById(id);
-    if (input) {
-      input.addEventListener('blur', function () { validateField(id); });
-    }
-  });
+function enviarPorEmail(dados) {
+const assunto = 'Contato pelo site — Consultoria em Riscos';
+const corpo = [
+'Nome: ' + dados.nome,
+'Empresa: ' + dados.empresa,
+'E-mail: ' + dados.email,
+'Telefone: ' + dados.telefone,
+'Mensagem: ' + dados.mensagem
+].map(encodeURIComponent).join('%0D%0A');
+const href = 'mailto:fmg.nexus@outlook.com?subject=' + encodeURIComponent(assunto) + '&body=' + corpo;
+window.location.href = href;
+}
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var allValid = true;
-    var firstInvalid = null;
-    fields.forEach(function (id) {
-      var ok = validateField(id);
-      if (!ok) {
-        allValid = false;
-        if (!firstInvalid) firstInvalid = document.getElementById(id);
-      }
-    });
-    var status = document.getElementById('form-status');
-    if (!allValid) {
-      if (firstInvalid) firstInvalid.focus();
-      status.hidden = true;
-      return;
-    }
-    var val = function (id) { return document.getElementById(id).value.trim(); };
-    var body = [
-      'Name: ' + val('f-name'),
-      'Company: ' + val('f-company'),
-      'Email: ' + val('f-email'),
-      'Phone: ' + val('f-phone'),
-      'Message:',
-      val('f-message')
-    ].join('\n');
-    var subject = 'Website enquiry — Risk Consulting';
-    var mailto = 'mailto:fmg.nexus@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    window.location.href = mailto;
-    status.textContent = 'Your email client was opened with the message ready to send. If it did not open, you can contact us directly at fmg.nexus@outlook.com.';
-    status.hidden = false;
-    form.reset();
-    fields.forEach(function (id) { showError(id, ''); });
-  });
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+let ok = true;
+let firstInvalid = null;
+form.querySelectorAll('input[name], textarea[name]').forEach(function (input) {
+if (!validateField(input)) {
+ok = false;
+if (!firstInvalid) firstInvalid = input;
+}
+});
+if (!ok) {
+confirmEl.hidden = true;
+if (firstInvalid) firstInvalid.focus();
+return;
+}
+const dados = {
+nome: form.nome.value.trim(),
+empresa: form.empresa.value.trim(),
+email: form.email.value.trim(),
+telefone: form.telefone.value.trim(),
+mensagem: form.mensagem.value.trim()
+};
+enviarPorEmail(dados);
+confirmEl.textContent = 'Seu cliente de e-mail foi aberto com a mensagem pronta para envio. Caso ele não abra, entre em contato diretamente por fmg.nexus@outlook.com.';
+confirmEl.hidden = false;
+});
 });
 </script>
-
 </body>
 </html>
