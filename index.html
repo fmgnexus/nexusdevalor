@@ -1077,11 +1077,14 @@ backdrop-filter: blur(10px);
 border-bottom: 1px solid var(--border);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.header-inner { flex-wrap: wrap; }
+.brand-link { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; background: none; border: none; }
 .brand-logo {
-height: 58px; width: auto; display: block; object-fit: contain;
-margin-right: 18px; image-rendering: -webkit-optimize-contrast;
+height: 58px; width: auto; display: block; object-fit: contain; background: transparent; border: none; box-shadow: none;
+image-rendering: -webkit-optimize-contrast;
 }
-@media (max-width: 767px) { .brand-logo { height: 42px; } }
+.brand-fallback { display: none; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: #102A43; line-height: 1; }
+@media (max-width: 767px) { .brand-logo { height: 42px; } .brand-fallback { font-size: 18px; } }
 .nav { display: flex; gap: 26px; }
 .header-right { display: flex; align-items: center; gap: 26px; }
 .lang-switch { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 500; }
@@ -1337,9 +1340,10 @@ html { scroll-behavior: auto; }
 
 <header class="site-header">
 <div class="wrap header-inner">
-<a href="#inicio" class="brand-link">
-<!-- O arquivo "logo-nexusdevalor.png" deve estar na MESMA pasta do arquivo HTML. Se a imagem apresentar um retângulo escuro no cabeçalho, significa que o arquivo enviado tem fundo sólido em vez de transparente; nesse caso, substitua-o por uma versão com transparência. -->
-<img src="logo-nexusdevalor.png" alt="Nexus de Valor" class="brand-logo">
+<!-- O arquivo "logo-nexusdevalor.png" precisa estar na MESMA pasta do arquivo HTML no servidor final; na pré-visualização do editor a imagem não carrega porque o arquivo ainda não está hospedado junto; se o logo aparecer como retângulo escuro, o arquivo enviado tem fundo sólido e precisará de versão com transparência. -->
+<a href="index.html" class="brand-link">
+<img src="logo-nexusdevalor.png" alt="Nexus de Valor" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+<span class="brand-fallback">Nexus de Valor</span>
 </a>
 <div class="header-right">
 <nav class="nav" aria-label="Navegação principal">
