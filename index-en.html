@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Risk Mapping and Mitigation Consulting</title>
-<link rel="alternate" hreflang="en" href="index.html">
-<link rel="alternate" hreflang="pt-BR" href="../index.html">
-<link rel="alternate" hreflang="x-default" href="../index.html">
-<!-- The language selector and hreflang paths assume the root + /en/ folder structure. Adjust them if publishing uses a different folder organisation. -->
+<link rel="alternate" hreflang="en" href="index-en.html">
+<link rel="alternate" hreflang="pt-BR" href="index.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<!-- Both language files ("index.html" and "index-en.html") sit in the SAME root folder of the repository. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap">
 <style>
 /* Skip artifact shell — fixed styles served beside every artifact.
@@ -1055,7 +1055,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 0; flex-wrap: wrap; }
-.logo { font-weight: 800; letter-spacing: -0.03em; color: var(--text); text-decoration: none; font-size: 1.05rem; }
+.brand-link { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; border: none; background: transparent; }
+.brand-logo { height: 58px; width: auto; display: block; object-fit: contain; background: transparent; border: none; box-shadow: none; image-rendering: -webkit-optimize-contrast; }
+.brand-fallback { display: none; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: #102A43; line-height: 1; white-space: nowrap; }
+@media (max-width: 768px) {
+  .brand-logo { height: 42px; }
+  .brand-fallback { font-size: 18px; }
+  .header-inner { gap: 16px; }
+}
 .nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .nav a { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; font-weight: 400; transition: color .2s; }
 .nav a:hover { color: var(--accent); }
@@ -1265,7 +1272,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 <header class="site-header">
   <div class="shell-container header-inner">
-    <a href="#top" class="logo">Risk Mapping and Mitigation</a>
+    <!-- The file "logo-nexusdevalor.png" must be in the SAME folder as this HTML file (repository root). In the editor preview the image will not load because the file is not hosted alongside it. If the logo appears as a dark rectangle, the uploaded file has a solid background and a transparent version is required. -->
+    <a href="index.html" class="brand-link">
+      <img src="logo-nexusdevalor.png" alt="Nexus de Valor" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <span class="brand-fallback">Nexus de Valor</span>
+    </a>
     <nav class="nav" aria-label="Main navigation">
       <a href="#method">Method</a>
       <a href="#services">Services</a>
@@ -1274,9 +1285,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       <a href="#contact">Contact</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
-      <a href="../index.html" lang="pt-BR" hreflang="pt-BR">PT</a>
+      <a href="index.html" lang="pt-BR" hreflang="pt-BR">PT</a>
       <span aria-hidden="true">|</span>
-      <a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a>
+      <a href="index-en.html" lang="en" hreflang="en" aria-current="true">EN</a>
     </div>
   </div>
 </header>
