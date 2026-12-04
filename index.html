@@ -1,613 +1,1886 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS DE VALOR CONSULTORIA - Portfólio</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultoria em Mapeamento e Mitigação de Riscos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+<!-- Atenção: os caminhos do seletor de idioma e das tags hreflang assumem a estrutura raiz (index.html) + /en/ (index.html). Ajuste-os caso a publicação use outra organização de pastas. -->
+<link rel="alternate" hreflang="pt-BR" href="/index.html">
+<link rel="alternate" hreflang="en" href="/en/index.html">
+<link rel="alternate" hreflang="x-default" href="/index.html">
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<style>
+:root {
+--accent: #102a43;
+--accent-text: #102a43;
+--accent-contrast: #ffffff;
+--bg: #f5f5f5;
+--surface: #ffffff;
+--text: #1a1a1a;
+--text-muted: #5b6470;
+--border: #d9dde3;
+font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body {
+background: var(--bg);
+color: var(--text);
+font-weight: 300;
+line-height: 1.7;
+-webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { color: var(--text); letter-spacing: -0.03em; font-weight: 700; line-height: 1.1; }
+h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 104px 0; border-top: 1px solid var(--border); }
+.section-head { display: grid; grid-template-columns: 72px 1fr; gap: 16px; margin-bottom: 56px; align-items: start; }
+.section-num { font-size: 0.8rem; font-weight: 500; color: var(--accent); letter-spacing: 0.12em; padding-top: 10px; }
+.section-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.section-sub { color: var(--text-muted); font-size: 1rem; margin-top: 14px; max-width: 620px; }
+.eyebrow-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.closing { margin-top: 48px; font-size: 1.05rem; font-weight: 500; color: var(--text); padding-top: 24px; border-top: 1px solid var(--border); }
+.note { font-size: 0.85rem; color: var(--text-muted); margin-top: 20px; }
+
+/* Header */
+.site-header {
+position: sticky; top: 0; z-index: 50;
+background: rgba(245, 245, 245, 0.92);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.logo { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; color: var(--text); }
+.nav { display: flex; gap: 26px; }
+.header-right { display: flex; align-items: center; gap: 26px; }
+.lang-switch { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 500; }
+.lang-switch a, .lang-switch span { color: var(--text-muted); padding: 4px 0; border-bottom: 1px solid transparent; transition: color .2s ease; }
+.lang-switch a:hover { color: var(--accent); }
+.lang-switch .lang-active { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+.lang-switch .lang-sep { color: var(--border); }
+.field-error { font-size: 0.8rem; color: #9b2c2c; min-height: 1em; }
+.form-confirm { font-size: 0.9rem; color: var(--text); padding: 16px 18px; border-left: 3px solid var(--accent); background: var(--surface); }
+.field-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav a { font-size: 0.85rem; color: var(--text-muted); transition: color .2s ease; }
+.nav a:hover { color: var(--accent); }
+.nav-mobile { display: none; }
+@media (max-width: 760px) {
+.nav { display: none; }
+.nav-mobile { display: flex; gap: 16px; overflow-x: auto; padding: 0 24px 12px; border-top: 1px solid var(--border); }
+.nav-mobile a { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+.site-header .header-inner { height: 60px; }
+}
+
+/* Hero */
+.hero { min-height: calc(100vh - 68px); display: flex; align-items: center; padding: 96px 0; }
+.hero-pill {
+display: inline-flex; align-items: center; padding: 6px 14px;
+border: 1px solid var(--border); border-radius: 999px;
+font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: var(--accent);
+background: var(--surface);
+}
+.hero h1 {
+font-size: clamp(2.8rem, 7.2vw, 5.6rem);
+font-weight: 800;
+letter-spacing: -0.045em;
+line-height: 1.02;
+margin: 28px 0 28px;
+max-width: 960px;
+}
+.hero-sub { font-size: clamp(1.05rem, 1.8vw, 1.25rem); color: var(--text-muted); max-width: 640px; }
+.btn-hero {
+margin-top: 44px;
+display: inline-flex; align-items: center; gap: 10px;
+padding: 14px 26px; border-radius: 6px;
+background: var(--accent); color: #fff; font-weight: 500; font-size: 0.95rem;
+transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn-hero:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(16,42,67,.18); }
+
+/* Fade in */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Stakes */
+.stakes { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--text); }
+.stake { padding: 32px 24px 8px 0; border-bottom: 1px solid var(--border); padding-bottom: 36px; }
+.stake + .stake { padding-left: 24px; border-left: 1px solid var(--border); }
+.stake-letter { font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: .1em; }
+.stake h3 { margin-top: 18px; font-size: 1.15rem; }
+@media (max-width: 900px) {
+.stakes { grid-template-columns: 1fr 1fr; }
+.stake:nth-child(3) { border-left: none; padding-left: 0; }
+.stake:nth-child(n+3) { border-top: none; }
+}
+@media (max-width: 560px) {
+.stakes { grid-template-columns: 1fr; }
+.stake, .stake + .stake { padding-left: 0; border-left: none; }
+}
+
+/* Competitiveness */
+.comp-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: stretch; }
+.bullets { list-style: none; padding: 0; margin: 0; }
+.bullets li {
+position: relative; padding: 18px 0 18px 30px;
+border-bottom: 1px solid var(--border); font-size: 1.02rem; color: var(--text);
+}
+.bullets li::before {
+content: ""; position: absolute; left: 0; top: 27px; width: 14px; height: 1px; background: var(--accent);
+}
+.highlight-panel {
+background: #ebedf0; border-radius: 4px; padding: 48px 40px;
+display: flex; flex-direction: column; justify-content: center;
+}
+.highlight-panel p.big { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; color: var(--accent); }
+@media (max-width: 860px) { .comp-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Method */
+.method { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.method::before {
+content: ""; position: absolute; left: 12px; right: 12px; top: 14px; height: 1px; background: var(--accent); opacity: .35;
+}
+.step { position: relative; padding-right: 24px; }
+.step-dot {
+width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent);
+display: grid; place-items: center; font-size: 0.75rem; font-weight: 600; color: var(--accent); position: relative; z-index: 1;
+}
+.step h3 { margin-top: 24px; font-size: 1.2rem; }
+.step p { margin-top: 10px; color: var(--text-muted); font-size: 0.95rem; }
+@media (max-width: 860px) {
+.method { grid-template-columns: 1fr; gap: 32px; }
+.method::before { top: 0; bottom: 0; left: 13px; right: auto; width: 1px; height: auto; }
+}
+
+/* Gaps */
+.gap-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--border); }
+.gap-col { padding: 32px 28px 36px 0; }
+.gap-col + .gap-col { padding-left: 28px; border-left: 1px solid var(--border); }
+.gap-col h3 { font-size: 1.15rem; }
+.gap-col .tag { display: inline-block; margin-top: 12px; font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+.gap-col p { margin-top: 12px; color: var(--text-muted); font-size: 0.95rem; }
+.dimensions { margin-top: 64px; border-top: 1px solid var(--text); padding-top: 28px; }
+.dim-label { font-size: 0.8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.dim-grid { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 24px; border: 1px solid var(--border); background: var(--surface); }
+.dim-item { padding: 22px 16px; font-size: 0.9rem; font-weight: 500; border-right: 1px solid var(--border); min-height: 96px; display: flex; align-items: flex-end; }
+.dim-item:last-child { border-right: none; }
+@media (max-width: 960px) {
+.gap-cols { grid-template-columns: 1fr; }
+.gap-col, .gap-col + .gap-col { padding: 28px 0; border-left: none; border-bottom: 1px solid var(--border); }
+.dim-grid { grid-template-columns: 1fr 1fr; }
+.dim-item { border-bottom: 1px solid var(--border); }
+}
+
+/* Services */
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--border); }
+.service { padding: 48px 40px 48px 0; }
+.service + .service { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--border); }
+.service h3 { font-size: 1.5rem; letter-spacing: -0.025em; }
+.service > p { margin-top: 14px; color: var(--text-muted); }
+.service ul { list-style: none; padding: 0; margin: 28px 0 0; }
+.service li { padding: 14px 0; border-top: 1px solid var(--border); font-size: 0.95rem; display: flex; gap: 14px; }
+.service li::before { content: "—"; color: var(--accent); }
+@media (max-width: 860px) {
+.services { grid-template-columns: 1fr; }
+.service, .service + .service { padding: 40px 0; border-left: none; border-top: 1px solid var(--border); }
+}
+
+/* Timeline */
+.timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 16px; }
+.timeline::before { content: ""; position: absolute; top: 12px; left: 0; right: 0; height: 1px; background: var(--border); }
+.milestone { position: relative; padding-top: 48px; }
+.milestone .node { position: absolute; top: 4px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
+.milestone.major .node { background: var(--accent); }
+.milestone.major::after { content: ""; position: absolute; top: 12px; left: 0; right: -16px; height: 3px; background: var(--accent); }
+.milestone code { font-family: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: .08em; color: var(--accent); }
+.milestone .period { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
+.milestone h3 { margin-top: 12px; font-size: 1.02rem; }
+.milestone p { margin-top: 8px; font-size: 0.9rem; color: var(--text-muted); }
+.milestone-note {
+margin-top: 48px; padding: 22px 26px; background: var(--surface); border-left: 3px solid var(--accent);
+font-size: 0.95rem; color: var(--text);
+}
+@media (max-width: 960px) {
+.timeline { grid-template-columns: 1fr; gap: 28px; padding-left: 36px; }
+.timeline::before { top: 0; bottom: 0; left: 8px; right: auto; width: 1px; height: auto; }
+.milestone { padding-top: 0; }
+.milestone .node { left: -36px; top: 2px; }
+.milestone.major::after { top: auto; left: auto; right: auto; width: 3px; height: auto; bottom: -28px; top: 20px; }
+}
+
+/* Value */
+.value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--border); }
+.value { padding: 40px 40px 40px 0; border-bottom: 1px solid var(--border); }
+.value:nth-child(even) { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--border); }
+.value h3 { font-size: 1.35rem; }
+.value p { margin-top: 12px; color: var(--text-muted); }
+@media (max-width: 760px) {
+.value-grid { grid-template-columns: 1fr; }
+.value, .value:nth-child(even) { padding: 32px 0; border-left: none; }
+}
+
+/* Differentials */
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.diff { padding: 26px 0; border-top: 1px solid var(--border); }
+.diff h3 { font-size: 1.05rem; }
+.diff p { margin-top: 8px; color: var(--text-muted); font-size: 0.95rem; }
+@media (max-width: 760px) { .diff-grid { grid-template-columns: 1fr; } }
+
+/* Contexts */
+.contexts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.context-card {
+background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px;
+display: flex; flex-direction: column; gap: 14px; transition: border-color .3s ease, transform .3s ease;
+}
+.context-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.context-card h3 { font-size: 1.05rem; }
+.context-card .ctx-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+.context-card .ctx-focus { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.contexts-closing { margin-top: 40px; font-weight: 500; font-size: 1.02rem; }
+@media (max-width: 1000px) { .contexts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .contexts { grid-template-columns: 1fr; } }
+
+/* Conditions */
+.conditions { border-top: 1px solid var(--text); }
+.condition {
+display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--border); align-items: baseline;
+}
+.condition .num { font-size: 0.9rem; font-weight: 600; color: var(--accent); letter-spacing: .08em; }
+.condition .txt { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; }
+.conditions-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: start; }
+.side-panel { background: var(--surface); border-left: 3px solid var(--accent); padding: 32px 30px; }
+.side-panel p { font-size: 1.05rem; font-weight: 500; color: var(--text); }
+.side-panel small { display: block; margin-top: 12px; color: var(--text-muted); font-size: 0.85rem; }
+@media (max-width: 860px) { .conditions-layout { grid-template-columns: 1fr; gap: 36px; } }
+
+/* Limits */
+.limits { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+.limits li { padding: 22px 0 22px 36px; border-bottom: 1px solid var(--border); position: relative; font-size: 1.02rem; }
+.limits li::before { content: ""; position: absolute; left: 0; top: 34px; width: 16px; height: 1px; background: var(--accent); }
+
+/* Contact */
+.contact-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: start; }
+.contact-form { display: grid; gap: 22px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 0.85rem; font-weight: 500; color: var(--text); }
+.field-input {
+font: inherit; font-size: 0.95rem; font-weight: 400; color: var(--text);
+background: var(--surface); border: 1px solid #c4cbd4; border-radius: 4px; padding: 12px 14px; transition: border-color .2s ease;
+}
+.field-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16,42,67,.12); }
+.field-input:user-invalid { border-color: #9b2c2c; }
+textarea.field-input { min-height: 120px; resize: vertical; }
+.helper { font-size: 0.78rem; color: var(--text-muted); }
+.err { font-size: 0.8rem; color: #9b2c2c; min-height: 1em; }
+.btn-submit {
+justify-self: start; padding: 14px 30px; border: none; border-radius: 6px;
+background: var(--accent); color: #fff; font: inherit; font-weight: 500; cursor: pointer;
+transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(16,42,67,.18); }
+.contact-block { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 36px 32px; }
+.contact-block h3 { font-size: 1.1rem; }
+.contact-block p.muted { font-size: 0.88rem; color: var(--text-muted); margin-top: 8px; }
+.contact-row { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--border); margin-top: 18px; font-size: 0.92rem; }
+.contact-row span:first-child { color: var(--text-muted); }
+.contact-row span:last-child { color: var(--accent); font-weight: 500; }
+.validity { margin-top: 24px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 18px; }
+@media (max-width: 860px) { .contact-layout { grid-template-columns: 1fr; gap: 40px; } }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 36px 0; font-size: 0.85rem; color: var(--text-muted); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-right { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-right span { color: var(--accent); }
+
+/* Toast */
+.toast-note { font-size: 0.8rem; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
 </head>
 <body>
 
-    <header class="main-header">
-        <div class="container header-container">
-            <div class="logo">
-                <a href="#hero">
-                    <img src="logo-nexus_semlette.png" alt="Logo NEXUS DE VALOR CONSULTORIA">
-                </a>
-            </div>
-            <nav class="main-nav">
-                <ul>
-                    <!-- Botão "O Que Fazemos" com submenu -->
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle">O Que Fazemos <span class="arrow">&#9662;</span></a>
-                        <ul class="submenu">
-                            <li><a href="#proposta">Proposta</a></li>
-                            <li><a href="#problemas-que-resolvemos">Problemas que resolvemos</a></li>
-                            <li><a href="#missao-valores">Missão e Valores</a></li>
-                        </ul>
-                    </li>
+<header class="site-header">
+<div class="wrap header-inner">
+<a href="#inicio" class="logo">Mapeamento e Mitigação de Riscos</a>
+<div class="header-right">
+<nav class="nav" aria-label="Navegação principal">
+<a href="#metodo">Método</a>
+<a href="#servicos">Serviços</a>
+<a href="#prazos">Prazos</a>
+<a href="#diferenciais">Diferenciais</a>
+<a href="#contato">Contato</a>
+</nav>
+<div class="lang-switch" role="group" aria-label="Idioma">
+<span class="lang-active" aria-current="true" lang="pt-BR">PT</span>
+<span class="lang-sep" aria-hidden="true">|</span>
+<a href="en/index.html" hreflang="en" lang="en">EN</a>
+</div>
+</div>
+</div>
+<nav class="nav-mobile" aria-label="Navegação móvel">
+<a href="#metodo">Método</a>
+<a href="#servicos">Serviços</a>
+<a href="#prazos">Prazos</a>
+<a href="#diferenciais">Diferenciais</a>
+<a href="#contato">Contato</a>
+</nav>
+</header>
 
-                    <!-- Botão "Para quem atuamos" com submenu -->
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle">Para quem atuamos <span class="arrow">&#9662;</span></a>
-                        <ul class="submenu">
-                            <li><a href="#para-quem">Nosso foco principal</a></li>
-                            <li><a href="#diferenciais">Resultados e Diferenciais</a></li>
-                        </ul>
-                    </li>
+<main>
 
-                    <!-- Botão "Quem Somos" com submenu -->
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle">Quem Somos <span class="arrow">&#9662;</span></a>
-                        <ul class="submenu">
-                            <li><a href="#conheca-flavio">Conheça o consultor</a></li>
-                            <li><a href="#cases">Cases Corporativos</a></li>
-                         </ul>
-                    </li>
+<section class="hero" id="inicio">
+<div class="wrap">
+<span class="hero-pill">ESTRATÉGIA E EXPOSIÇÃO</span>
+<h1>Risco não é acessório. É parte da estratégia.</h1>
+<p class="hero-sub">Consultoria em mapeamento e mitigação de riscos para empresas que precisam decidir com clareza, negociar melhor e crescer com segurança.</p>
+<a href="#contato" class="btn-hero">Agendar conversa de diagnóstico <span aria-hidden="true">→</span></a>
+</div>
+</section>
 
-                    <!-- Botão "Contato" (permanece como link direto) -->
-                    <li><a href="#contato" class="btn-primary-small">Contato</a></li>
+<section class="section" id="exposicao">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">01</div>
+<div>
+<div class="eyebrow-label">O que está em jogo</div>
+<h2 class="section-title" style="margin-top:12px">Quando a exposição não é mapeada</h2>
+</div>
+</div>
+<div class="stakes reveal">
+<div class="stake">
+<div class="stake-letter">A</div>
+<h3>Exposição regulatória</h3>
+</div>
+<div class="stake">
+<div class="stake-letter">B</div>
+<h3>Perda de licenças</h3>
+</div>
+<div class="stake">
+<div class="stake-letter">C</div>
+<h3>Ruptura de contratos</h3>
+</div>
+<div class="stake">
+<div class="stake-letter">D</div>
+<h3>Desgaste de imagem e interrupção da operação</h3>
+</div>
+</div>
+<p class="closing reveal">Não são temas isolados. São frentes de consequência para o negócio.</p>
+</div>
+</section>
 
-                    <!-- Botões de Idioma (permanecem como links diretos) -->
-                    <li><a href="index.html">PT</a></li>
-                    <li><a href="index-en.html">EN</a></li>
-                </ul>
-            </nav>
-            <div class="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </header>
+<section class="section" id="competitividade">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">02</div>
+<div>
+<div class="eyebrow-label">Competitividade</div>
+<h2 class="section-title" style="margin-top:12px">Preparação vira requisito operacional.</h2>
+</div>
+</div>
+<div class="comp-grid reveal">
+<ul class="bullets">
+<li>Alocar esforço e investimento com critério</li>
+<li>Sustentar posições em negociação com clientes, reguladores e investidores</li>
+<li>Antecipar exigências, em vez de reagir a elas</li>
+<li>Atender exigências de clientes B2B e de acesso a capital</li>
+</ul>
+<div class="highlight-panel">
+<p class="big">A preparação deixa de ser diferencial e passa a ser requisito operacional.</p>
+</div>
+</div>
+<p class="closing reveal">Risco bem compreendido apoia a competitividade.</p>
+</div>
+</section>
 
-    <main>
-        <!-- 1. Slide de Título (Capa da Apresentação) -->
-        <section id="hero" class="hero-section">
-            <div class="hero-content">
-                <img src="logo-nexusdevalor.png" alt="Logo NEXUS DE VALOR CONSULTORIA" class="hero-logo">
-                <h1>Gestão de Riscos, Reputação<br>e Sustentabilidade</h1> <!-- Título com quebra de linha corrigida -->
-                <div class="hero-contact-info">
-                    <p>São Paulo – Brasil</p>
-                    <p>+55 11 97368-3101 – fmg.nexus@outlook.com</p>
-                    <p><a href="https://linkedin.com/in/flaviogoulart"  rel="noopener noreferrer">linkedin.com/in/flaviogoulart</a></p>
-                </div>
-            </div>
-        </section>
+<section class="section" id="metodo">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">03</div>
+<div>
+<div class="eyebrow-label">Método</div>
+<h2 class="section-title" style="margin-top:12px">Quatro movimentos encadeados</h2>
+</div>
+</div>
+<div class="method reveal">
+<div class="step">
+<div class="step-dot">1</div>
+<h3>Mapear</h3>
+<p>Identificar o que expõe a operação</p>
+</div>
+<div class="step">
+<div class="step-dot">2</div>
+<h3>Priorizar</h3>
+<p>Separar o crítico do ruído</p>
+</div>
+<div class="step">
+<div class="step-dot">3</div>
+<h3>Mitigar</h3>
+<p>Plano com responsáveis, prazos e indicadores</p>
+</div>
+<div class="step">
+<div class="step-dot">4</div>
+<h3>Sustentar</h3>
+<p>Governança que não depende de acompanhamento externo permanente</p>
+</div>
+</div>
+<p class="closing reveal">Cada movimento prepara o seguinte.</p>
+</div>
+</section>
 
-        <!-- 2. A Nossa Proposta -->
-        <section id="proposta" class="section-light">
-            <div class="container">
-                <h2 class="section-title">A Nossa Proposta</h2>
-                <p class="large-text">Liderada por um executivo com mais de 30 anos de experiência em setores sensíveis e regulados, e projetos reconhecidos globalmente, a NEXUS DE VALOR CONSULTORIA oferece um modelo de consultoria pragmático, técnico e personalizado.</p>
-                <p class="large-text">A NEXUS DE VALOR CONSULTORIA atua na interseção entre reputação institucional, governança estratégica e sustentabilidade, oferecendo soluções completas para empresas que desejam gerar valor duradouro, fortalecer sua imagem pública e reduzir riscos operacionais e regulatórios.</p>
-            </div>
-        </section>
+<section class="section" id="sistema">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">04</div>
+<div>
+<div class="eyebrow-label">Por que o sistema precisa fechar</div>
+<h2 class="section-title" style="margin-top:12px">Movimentos isolados deixam lacunas.</h2>
+</div>
+</div>
+<div class="gap-cols reveal">
+<div class="gap-col">
+<h3>Mapeamento sem plano</h3>
+<span class="tag">Relatório de gaveta</span>
+<p>Diagnóstico que descreve a exposição, mas não se converte em ações com responsáveis.</p>
+</div>
+<div class="gap-col">
+<h3>Plano sem mapeamento</h3>
+<span class="tag">Trata sintomas e deixa a causa intacta</span>
+<p>Ações desenhadas sem visão da exposição real tendem a atacar o que é visível, não o que é relevante.</p>
+</div>
+<div class="gap-col">
+<h3>Governança sem priorização</h3>
+<span class="tag">Burocracia sem efeito prático</span>
+<p>Ritos e formulários sem critério de prioridade consomem atenção sem reduzir a exposição.</p>
+</div>
+</div>
+<div class="dimensions reveal">
+<div class="dim-label">O olhar integrado percorre sete dimensões</div>
+<div class="dim-grid">
+<div class="dim-item">Regulatória e licenciamento</div>
+<div class="dim-item">Operacional</div>
+<div class="dim-item">Socioambiental e territorial</div>
+<div class="dim-item">Governança</div>
+<div class="dim-item">Reputacional</div>
+<div class="dim-item">Contratos e cadeia de suprimentos</div>
+<div class="dim-item">Pessoas e liderança</div>
+</div>
+</div>
+</div>
+</section>
 
-        <section id="problemas-que-resolvemos" class="section-light">
-            <div class="container">
-                <h2 class="section-title">Os Problemas que Resolvemos</h2>
-                <p class="large-text">Com a NEXUS DE VALOR CONSULTORIA, sua empresa resolve desafios críticos e garante um futuro mais sólido:</p>
-                <div class="problemas-list">
-                    <div class="problema-item" id="riscos-conformidade">
-                        <span class="problema-icon">&#10003;</span><p><strong>Riscos de NÃO Conformidade Regulatória:</strong> Mitigando autuações, multas e perda de licenças através da simplificação da complexidade legal.</p>
-                    </div>
-                    <div class="problema-item" id="danos-reputacao">
-                        <span class="problema-icon">&#10003;</span>
-                        <p><strong>Risco de danos à Reputação e Perda de Confiança:</strong> Fortalecendo a imagem da marca e transformando-a em um ativo valioso.</p>
-                    </div>
-                    <div class="problema-item" id="acesso-capital-mercados">
-                        <span class="problema-icon">&#10003;</span>
-                        <p><strong>Dificuldade de Acesso a Capital e Mercados:</strong> Capacitando empresas para atrair investimentos e novos contratos com estratégias robustas.</p>
-                    </div>
-                    <div class="problema-item" id="desafios-sustentaveis">
-                        <span class="problema-icon">&#10003;</span>
-                        <p><strong>Desafios na Implementação de Práticas Sustentáveis:</strong> : Convertendo a sustentabilidade em um motor de inovação e valor, e não apenas uma obrigação.</p>
-                    </div>
-                    <div class="problema-item" id="licenca-social">
-                        <span class="problema-icon">&#10003;</span>
-                        <p><strong>Resistência à Aceitação das Operações - Licença Social:</strong> Assegurando a aceitação das operações em ambientes sensíveis por meio do engajamento de stakeholders.</p>
-                    </div>
-                    <div class="problema-item problema-align" id="transparencia-dados">
-                        <span class="problema-icon">&#10003;</span>
-                        <p><strong>Falta de Transparência e Dados Confiáveis:</strong> Oferecendo gestão de processos, visibilidade, rastreabilidade e decisões mais assertivas com o uso de tecnologia.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="section" id="servicos">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">05</div>
+<div>
+<div class="eyebrow-label">Serviços</div>
+<h2 class="section-title" style="margin-top:12px">Duas frentes, um único fio condutor</h2>
+</div>
+</div>
+<div class="services reveal">
+<div class="service">
+<h3>Mapeamento de riscos</h3>
+<p>Identificar, descrever e classificar exposições; avaliar probabilidade e impacto; organizar por prioridade.</p>
+<ul>
+<li>Briefing executivo com hipóteses de risco e oportunidade</li>
+<li>Matriz de riscos</li>
+<li>Mapa de stakeholders</li>
+<li>Priorização das frentes</li>
+<li>Relatório de diagnóstico</li>
+<li>Apresentação dos resultados à liderança</li>
+</ul>
+</div>
+<div class="service">
+<h3>Mitigação de riscos</h3>
+<p>Construir um plano viável, com prioridades, responsáveis nomeados, prazos realistas e indicadores.</p>
+<ul>
+<li>Plano de ação em ciclos curtos, com entregas verificáveis</li>
+<li>Estrutura de governança</li>
+<li>Indicadores e painel de acompanhamento</li>
+<li>Plano de engajamento de stakeholders</li>
+<li>Preparação para situações críticas</li>
+<li>Ajuste de curso a partir dos indicadores</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 
-        <!-- 3. Nossa Missão e Nossos Valores -->
-        <section id="missao-valores" class="missao-valores">
-            <div class="container">
-                <h2 class="section-title">Nossa Essência: Missão e Valores</h2>
-                <div class="mv-content">
-                    <div class="mv-item missao">
-                        <h3>MISSÃO</h3>
-                        <p>Auxiliar nossos clientes a alcançarem seus objetivos estratégicos e promover um desenvolvimento sustentável, através de consultoria de excelência, inovação contínua e soluções personalizadas que geram impacto e valor duradouro.</p>
-                    </div>
+<section class="section" id="prazos">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">06</div>
+<div>
+<div class="eyebrow-label">Prazos e marcos</div>
+<h2 class="section-title" style="margin-top:12px">Seis semanas. Marcos verificáveis.</h2>
+</div>
+</div>
+<div class="timeline reveal">
+<div class="milestone">
+<span class="node"></span>
+<code>M1</code>
+<div class="period">Semana 1</div>
+<h3>Alinhamento</h3>
+<p>Briefing executivo</p>
+</div>
+<div class="milestone">
+<span class="node"></span>
+<code>M2</code>
+<div class="period">Semanas 2 e 3</div>
+<h3>Evidências</h3>
+<p>Dossiê de evidências</p>
+</div>
+<div class="milestone">
+<span class="node"></span>
+<code>M3</code>
+<div class="period">Semana 4</div>
+<h3>Priorização</h3>
+<p>Frentes validadas pelo patrocinador</p>
+</div>
+<div class="milestone major">
+<span class="node"></span>
+<code>M4</code>
+<div class="period">Semana 5</div>
+<h3>Diagnóstico</h3>
+<p>Relatório, matriz de riscos e mapa de stakeholders, com uma rodada de ajuste</p>
+</div>
+<div class="milestone">
+<span class="node"></span>
+<code>M5</code>
+<div class="period">Semana 6</div>
+<h3>Planejamento</h3>
+<p>Plano de ação</p>
+</div>
+</div>
+<div class="milestone-note reveal">M4 é também um ponto de decisão do cliente: seguir para o planejamento, ajustar o escopo ou encerrar no diagnóstico.</div>
+<p class="note reveal">Prazos referenciais, contados a partir do aceite e da disponibilização de documentos e agenda.</p>
+</div>
+</section>
 
-                    <div class="mv-item valores">
-                        <h3>VALORES</h3>
-                        <ul>
-                            <li><strong>Excelência:</strong> Busca incessante pela qualidade superior em cada entrega.</li>
-                            <li><strong>Integridade:</strong> Atuação transparente, ética e responsável em todas as relações.</li>
-                            <li><strong>Inovação:</strong> Foco em soluções criativas e vanguardistas para desafios complexos.</li>
-                            <li><strong>Colaboração:</strong> Construção de parcerias sólidas e trabalho em equipe.</li>
-                            <li><strong>Orientação ao Cliente:</strong> Compromisso total com as necessidades e o sucesso de cada parceiro.</li>
-                            <li><strong>Sustentabilidade:</strong> Consciência e práticas que promovem o crescimento responsável.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="section" id="valor">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">07</div>
+<div>
+<div class="eyebrow-label">Valor esperado</div>
+<h2 class="section-title" style="margin-top:12px">Quatro dimensões de valor.</h2>
+</div>
+</div>
+<div class="value-grid reveal">
+<div class="value">
+<h3>Risco</h3>
+<p>Menos autuações; maior segurança de licenças e contratos</p>
+</div>
+<div class="value">
+<h3>Reputação</h3>
+<p>Narrativa coerente e sustentável; menos ruído; discurso e prática consistentes</p>
+</div>
+<div class="value">
+<h3>Governança</h3>
+<p>Políticas e indicadores em uso; papéis claros; prioridades realistas</p>
+</div>
+<div class="value">
+<h3>Eficiência</h3>
+<p>Investimento focado nas ações de maior impacto, com prazos e responsabilidades definidos</p>
+</div>
+</div>
+</div>
+</section>
 
-        <!-- 4. Para Quem Atuamos -->
-        <section id="para-quem" class="section-light">
-            <div class="container">
-                <h2 class="section-title">Para Quem Atuamos</h2>
-                <p class="intro-text">Nossa expertise atende segmentos prioritários com desafios específicos:</p>
-                <div class="segment-grid">
-                    <!-- Seção focada: manter apenas o card de PMEs em destaque com as bullets explicativas -->
-                    <div class="segment-item segment-highlight">
-                        <h3>PMEs Industriais Reguladas</h3>
-                        <p class="sector">(Agroindústrias, cooperativas, bebidas, alimentos, químicos, plásticos)</p>
+<section class="section" id="diferenciais">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">08</div>
+<div>
+<div class="eyebrow-label">Diferenciais</div>
+<h2 class="section-title" style="margin-top:12px">Por que trabalhar conosco</h2>
+</div>
+</div>
+<div class="diff-grid reveal">
+<div class="diff">
+<h3>Leitura integrada</h3>
+<p>Riscos, reputação, governança, operação e processos como um mesmo sistema</p>
+</div>
+<div class="diff">
+<h3>Experiência em setores sensíveis e regulados</h3>
+</div>
+<div class="diff">
+<h3>Método</h3>
+<p>Diagnóstico com dados públicos, setoriais e internos, roteiros estruturados de investigação e matrizes de priorização</p>
+</div>
+<div class="diff">
+<h3>Independência</h3>
+<p>Auditorias e certificações sempre por organismos independentes; quem implanta não verifica</p>
+</div>
+<div class="diff">
+<h3>Rede de parceiros</h3>
+<p>Direito ambiental e regulatório, certificação, gestão de crise, comunicação, tecnologia e dados</p>
+</div>
+<div class="diff">
+<h3>Linguagem</h3>
+<p>Temas técnicos e regulatórios traduzidos em consequência concreta de negócio</p>
+</div>
+</div>
+</div>
+</section>
 
-                        <ul class="audience-list">
-                            <li>Que buscam crescer de forma responsável e podem ter restrições territoriais</li>
-                            <li>Que buscam parcerias com organizações socioambientais com fins estratégicos</li>
-                            <li>Que necessitam planejar o engajamento de stakeholders estratégicos</li>
-                        </ul>
+<section class="section" id="contextos">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">09</div>
+<div>
+<div class="eyebrow-label">Contextos de atuação</div>
+<h2 class="section-title" style="margin-top:12px">O contexto define a exposição predominante.</h2>
+</div>
+</div>
+<div class="contexts reveal">
+<article class="context-card">
+<h3>PMEs industriais reguladas</h3>
+<p class="ctx-desc">Alimentos, bebidas, agroindústria, químicos, plásticos e embalagens, florestal e fumo</p>
+<span class="ctx-focus">Conformidade e licenciamento</span>
+</article>
+<article class="context-card">
+<h3>Operação territorial sensível</h3>
+<p class="ctx-desc">Cerrado, Amazônia e Mata Atlântica</p>
+<span class="ctx-focus">Socioambiental e reputacional</span>
+</article>
+<article class="context-card">
+<h3>Cooperativas, negócios familiares e scale-ups em captação</h3>
+<span class="ctx-focus">Governança e disclosure</span>
+</article>
+<article class="context-card">
+<h3>Parcerias com organizações da sociedade civil</h3>
+<span class="ctx-focus">Alinhamento reputacional e governança de parceria</span>
+</article>
+<article class="context-card">
+<h3>Startups B2B em estruturação</h3>
+<span class="ctx-focus">Contratual e governança proporcional ao porte</span>
+</article>
+</div>
+<p class="contexts-closing reveal">O ponto de partida é a exposição concreta da organização.</p>
+</div>
+</section>
 
-                        <p class="small-cta"><span class="lead-cta">Precisamos conversar?</span> <a href="#contato" class="link-inline btn-primary">Agende uma conversa</a></p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="section" id="condicoes">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">10</div>
+<div>
+<div class="eyebrow-label">Quando faz sentido avançar</div>
+<h2 class="section-title" style="margin-top:12px">Quatro condições.</h2>
+</div>
+</div>
+<div class="conditions-layout reveal">
+<div class="conditions">
+<div class="condition"><span class="num">01</span><span class="txt">Exposição relevante identificável</span></div>
+<div class="condition"><span class="num">02</span><span class="txt">Decisor acessível, com patrocínio em nível de gerência ou acima</span></div>
+<div class="condition"><span class="num">03</span><span class="txt">Evento-gatilho com data que torna o tema urgente</span></div>
+<div class="condition"><span class="num">04</span><span class="txt">Disposição para executar</span></div>
+</div>
+<aside class="side-panel">
+<p>Sem disposição para executar, cabe mapeamento — mas não mitigação.</p>
+</aside>
+</div>
+</div>
+</section>
 
-        <!-- 7. Resultados esperados & Nossos Diferenciais -->
-        <section id="diferenciais" class="section-light">
-            <div class="container">
-                <h2 class="section-title">Resultados Esperados & Nossos Diferenciais</h2>
-                <div class="content-grid-2">
-                    <div class="value-proofs">
-                        <h3>Resultados Esperados</h3>
-                        <ul>
-                            <li><b>Redução de riscos:&nbsp;</b> menos autuações, maior segurança de licenças e contratos.</li>
-                            <li><b>Incremento da reputação:&nbsp;</b> narrativa coerente e auditável; menos ruído.</li>
-                            <li><b>Melhor governança:&nbsp;</b> políticas, ritos e KPIs em painel.</li>
-                            <li><b>Melhor eficiência:&nbsp;</b> clareza de papéis (RACI), prazos e priorização realista.</li>
-                        </ul>
-                    </div>
-                    <div class="our-differentials">
-                        <h3>Nossos Diferenciais</h3>
-                        <ul>
-                            <li><b>Pré-diagnóstico:&nbsp;</b> ciência de riscos e oportunidades para escopo aderente e decisões rápidas.</li>
-                            <li><b>Integração ESG + Reputação:&nbsp;</b> uma narrativa, múltiplos públicos.</li>
-                            <li><b>Independência com terceiros:&nbsp;</b> auditoria/certificação sempre por terceira parte.</li>
-                            <li><b>Rede de parceiros:&nbsp;</b> jurídico, certificação, crise, dados/IA para suporte direcionado.</li>
-                            <li><b>Linguagem clara e pragmática:&nbsp;</b> foco em impacto de negócio.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="section" id="limites">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">11</div>
+<div>
+<div class="eyebrow-label">Limites declarados</div>
+<h2 class="section-title" style="margin-top:12px">Transparência desde o início.</h2>
+</div>
+</div>
+<ul class="limits reveal">
+<li>Não substitui auditorias nem certificações, que exigem terceira parte independente</li>
+<li>Não substitui parecer jurídico, emitido por profissional habilitado</li>
+<li>A mitigação exige corresponsabilidade do cliente, que executa o plano</li>
+<li>Prazos dependem da agenda do cliente e da disponibilidade de terceiros para as entrevistas</li>
+</ul>
+</div>
+</section>
 
-        <!-- 8. Conheça o Flavio Goulart -->
-        <section id="conheca-flavio" class="section-light profile-section">
-            <div class="container content-grid-2">
-                <div class="profile-image-wrapper">
-                    <img src="flavio-formal.jpg" alt="Flavio Goulart" class="profile-image">
-                </div>
-                <div class="profile-text">
-                    <h2 class="section-title-left">Conheça o Flavio Goulart</h2>
-                    <p class="large-text">Executivo Sênior e founder da NEXUS DE VALOR CONSULTORIA.</p>
-                    <p>Com mais de 30 anos de experiência em setores sensíveis e regulados, Flavio Goulart lidera a NEXUS DE VALOR CONSULTORIA com uma trajetória marcada por projetos globais e reconhecimentos. Sua expertise abrange desde a construção de parcerias estratégicas até a implementação de modelos educacionais inovadores e a obtenção de certificações de sustentabilidade inéditas.</p>
-                    <p>Sua liderança é pautada por resultados concretos, visão de longo prazo e uma habilidade única de conectar diferentes setores para gerar impacto positivo e sustentável.</p>
-                    <a href="https://linkedin.com/in/flaviogoulart"  rel="noopener noreferrer" class="btn-primary">Ver Perfil Completo no LinkedIn</a>
-                </div>
-            </div>
-        </section>
+<section class="section" id="contato">
+<div class="wrap">
+<div class="section-head reveal">
+<div class="section-num">12</div>
+<div>
+<div class="eyebrow-label">Contato</div>
+<h2 class="section-title" style="margin-top:12px">O trabalho começa por uma conversa.</h2>
+<p class="section-sub">Compreender as necessidades e desenhar um escopo aderente à realidade da sua organização.</p>
+</div>
+</div>
+<div class="contact-layout reveal">
+<!-- PONTO ÚNICO DE INTEGRAÇÃO: para conectar um endpoint de envio real (serviço de formulário ou backend), substitua a função enviarPorEmail() no script abaixo por uma requisição POST ao endpoint. Enquanto isso, o envio ocorre pela abertura do cliente de e-mail com a mensagem pronta. -->
+<form class="contact-form" id="contactForm" novalidate>
+<div class="field">
+<label for="nome">Nome</label>
+<input class="field-input" id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="err-nome" placeholder="Seu nome completo">
+<span class="field-error" id="err-nome" data-err-for="nome" aria-live="polite"></span>
+</div>
+<div class="field">
+<label for="empresa">Empresa</label>
+<input class="field-input" id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Razão social ou nome fantasia">
+<span class="helper">Informe a empresa que será objeto do diagnóstico.</span>
+</div>
+<div class="field">
+<label for="email">E-mail</label>
+<input class="field-input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" placeholder="nome@empresa.com.br">
+<span class="field-error" id="err-email" data-err-for="email" aria-live="polite"></span>
+</div>
+<div class="field">
+<label for="telefone">Telefone</label>
+<input class="field-input" id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000">
+<span class="helper">Opcional. Usado apenas para agendar a conversa.</span>
+</div>
+<div class="field">
+<label for="mensagem">Mensagem</label>
+<textarea class="field-input" id="mensagem" name="mensagem" required aria-describedby="err-mensagem" placeholder="Conte brevemente o contexto e o evento que motivou o contato."></textarea>
+<span class="helper">Uma ou duas frases já ajudam a preparar a conversa.</span>
+<span class="field-error" id="err-mensagem" data-err-for="mensagem" aria-live="polite"></span>
+</div>
+<button type="submit" class="btn-submit">Enviar</button>
+<p class="form-confirm" id="formConfirm" role="status" hidden></p>
+</form>
+<aside class="contact-block">
+<h3>Canais de contato</h3>
+<p class="muted">Espaços reservados para preenchimento.</p>
+<div class="contact-row"><span>E-mail</span><a href="mailto:fmg.nexus@outlook.com">fmg.nexus@outlook.com</a></div>
+<div class="contact-row"><span>Telefone</span><a href="tel:+5511973683101">+55 11 97368-3101</a></div>
+<div class="contact-row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/flaviogoulart">linkedin.com/in/flaviogoulart</a></div>
+<p class="validity">Proposta válida por 15 dias a partir da emissão, com cronograma sujeito à agenda disponível.</p>
+</aside>
+</div>
+</div>
+</section>
 
-        <!-- 9. Cases de Sucesso -->
-        <section id="cases" class="section-light">
-            <div class="container">
-                <h2 class="section-title">Cases Corporativos de Sucesso</h2>
-                <div class="cases-grid">
-                    <div class="case-item">
-                        <h3>Certificação “Nature Positive” pela ONU</h3>
-                        <p>Reconhecimento global em sustentabilidade e impacto ambiental positivo.</p>
-                    </div>
-                    <div class="case-item">
-                        <h3>Publicação Internacional de Case de Impacto</h3>
-                        <p>Destaque em publicações relevantes pela metodologia e resultados alcançados.</p>
-                    </div>
-                    <div class="case-item">
-                        <h3>Implementação de Matriz de Riscos</h3>
-                        <p>Comprovada redução de riscos e mitigação eficaz em processos complexos.</p>
-                    </div>
-                    <div class="case-item">
-                        <h3>Estruturação Completa de Área de Assuntos Corporativos</h3>
-                        <p>Desenvolvimento estratégico de departamentos para gestão de stakeholders.</p>
-                    </div>
-                    <div class="case-item">
-                        <h3>Engajamento Regulatório Estratégico</h3>
-                        <p>Resultados de impacto por meio de interação eficaz com órgãos reguladores.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-               <!-- 12. Contatos -->
-        <section id="contato" class="section-dark contact-section">
-            <div class="container content-grid-2">
-                <div class="contact-info-block">
-                    <h2 class="section-title-left">Entre em Contato</h2>
-                    <p class="intro-text">Estamos prontos para ouvir suas necessidades e construir a solução ideal para sua empresa. </p>
-                    <ul class="contact-list">
-                        <li><strong>Telefone/WhatsApp:</strong> <a href="tel:+5511973683101">+55 11 973683101</a></li>
-                        <li><strong>E-mail:</strong> <a href="mailto:fmg.nexus@outlook.com">fmg.nexus@outlook.com</a></li>
-                        <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/flaviogoulart"  rel="noopener noreferrer">linkedin.com/in/flaviogoulart</a></li>
-                        <li><strong>Sede:</strong> São Paulo (Atuação Nacional)</li>
-                    </ul>
-                    <div class="contact-buttons-group">
-                        <button id="open-prediagnostico-modal-btn" class="btn-primary">Agende seu Pré-diagnóstico!</button>
-                        </div>
-                </div>
-                <div class="contact-image-wrapper">
-                    <img src="flavio-friendly.jpg" alt="Flávio Goulart" class="contact-image">
-                </div>
-            </div>
-        </section>
-    </main>
+</main>
 
-    <footer class="main-footer">
-        <div class="container">
-            <p>&copy; 2025 NEXUS DE VALOR CONSULTORIA. Todos os direitos reservados.</p>
-        </div>
-    </footer>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<div>Consultoria em Mapeamento e Mitigação de Riscos</div>
+<div class="footer-right">
+<a href="mailto:fmg.nexus@outlook.com">fmg.nexus@outlook.com</a>
+<a href="tel:+5511973683101">+55 11 97368-3101</a>
+<a href="https://www.linkedin.com/in/flaviogoulart">linkedin.com/in/flaviogoulart</a>
+</div>
+</div>
+<div class="wrap" style="margin-top:20px">© 2026 — Todos os direitos reservados</div>
+</footer>
 
-    <!-- ESTRUTURA DO MODAL DE PRÉ-DIAGNÓSTICO -->
-    <div id="prediagnostico-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-button" data-modal-id="prediagnostico-modal">&times;</span>
-            <h2 class="section-title-modal">Agende seu Pré-diagnóstico</h2>
-            <p class="modal-intro-text">Preencha o formulário abaixo e entraremos em contato para entender suas necessidades e apresentar uma proposta personalizada. Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.</p>
-            <form id="pre-diagnostico-form" action="https://formspree.io/f/mvgdevqr" method="POST">
-                <div class="form-group">
-                    <label for="pd-nome">Nome Completo <span class="required">*</span></label>
-                    <input type="text" id="pd-nome" name="nome" required>
-                </div>
-                <div class="form-group">
-                    <label for="pd-email">E-mail Corporativo <span class="required">*</span></label>
-                    <input type="email" id="pd-email" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="pd-telefone">Telefone (com DDD) <span class="required">*</span></label>
-                    <input type="tel" id="pd-telefone" name="telefone" required>
-                </div>
-                <div class="form-group">
-                    <label for="pd-empresa">Nome da Empresa <span class="required">*</span></label>
-                    <input type="text" id="pd-empresa" name="empresa" required>
-                </div>
-                <div class="form-group">
-                    <label for="pd-cnpj">CNPJ da Empresa <span class="required">*</span></label>
-                    <input type="text" id="pd-cnpj" name="cnpj" required placeholder="Ex: 00.000.000/0000-00" pattern="^[0-9]{2}\.[0-9]{3}\.[0-9]{3}/[0-9]{4}-[0-9]{2}$" title="Formato CNPJ: 00.000.000/0000-00" inputmode="numeric" maxlength="18">
-                </div>
-                <div class="form-group">
-                    <label for="pd-website">Website da Empresa (Opcional)</label>
-                    <input type="url" id="pd-website" name="website" placeholder="Ex: https://www.suaempresa.com.br">
-                </div>
-                <div class="form-group">
-                    <label for="pd-setor">Setor de Atuação</label>
-                    <select id="pd-setor" name="setor">
-                        <option value="">Selecione o setor...</option>
-                        <option value="agroindustria">Agroindústria</option>
-                        <option value="cooperativas">Cooperativas</option>
-                        <option value="bebidas">Bebidas</option>
-                        <option value="alimentos">Alimentos</option>
-                        <option value="quimicos">Químicos</option>
-                        <option value="plasticos">Plásticos</option>
-                        <option value="outros">Outros</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Principal Área de Interesse <span class="required">*</span></label>
-                    <div class="checkbox-group">
-                        <label><input type="checkbox" name="interesse[]" value="conformidade-regulatoria"> Conformidade Regulatória</label>
-                        <label><input type="checkbox" name="interesse[]" value="gestao-reputacao"> Gestão da Reputação</label>
-                        <label><input type="checkbox" name="interesse[]" value="acesso-capital-mercados"> Acesso a Capital e Mercados</label>
-                        <label><input type="checkbox" name="interesse[]" value="esg-estrategico"> ESG Estratégico</label>
-                        <label><input type="checkbox" name="interesse[]" value="licenca-social"> Licença Social para Operar</label>
-                        <label><input type="checkbox" name="interesse[]" value="transparencia-dados"> Transparência e Dados</label>
-                    </div>
-                    <div class="checkbox-error-message hidden" id="pd-interesse-error">Por favor, selecione pelo menos uma área de interesse.</div>
-                </div>
-                <div class="form-group">
-                    <label for="pd-mensagem">Mensagem (descreva brevemente sua necessidade)</label>
-                    <textarea id="pd-mensagem" name="mensagem" rows="4"></textarea>
-                </div>
-                <p class="lgpd-note">Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.</p>
-                <button type="submit" class="btn-primary">Enviar Agendamento</button>
-            </form>
-            <div id="pd-form-message" class="form-status-message hidden"></div>
-        </div>
-    </div>
-    <!-- FIM DA ESTRUTURA DO MODAL DE PRÉ-DIAGNÓSTICO -->
-    <script>
-        // --- Scripts para Menu Hambúrguer e Dropdown (existente) ---
-        const navToggle = document.querySelector('.nav-toggle');
-        const mainNav = document.querySelector('.main-nav');
-        const dropdownToggles = document.querySelectorAll('.main-nav .dropdown-toggle');
-        const dropdowns = document.querySelectorAll('.main-nav .dropdown'); 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+const items = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+const io = new IntersectionObserver(function (entries) {
+entries.forEach(function (entry) {
+if (entry.isIntersecting) {
+entry.target.classList.add('in');
+io.unobserve(entry.target);
+}
+});
+}, { threshold: 0.12 });
+items.forEach(function (node) { io.observe(node); });
+} else {
+items.forEach(function (node) { node.classList.add('in'); });
+}
 
-        function closeAllDropdowns() {
-            dropdowns.forEach(dropdown => dropdown.classList.remove('active'));
-        }
+const form = document.getElementById('contactForm');
+const confirmEl = document.getElementById('formConfirm');
+const rules = {
+nome: function (v) { return v.trim().length >= 2 ? '' : 'Informe seu nome.'; },
+email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Informe um e-mail válido.'; },
+mensagem: function (v) { return v.trim().length > 0 ? '' : 'Escreva uma mensagem.'; }
+};
 
-        if (navToggle) {
-            navToggle.addEventListener('click', function() {
-                mainNav.classList.toggle('active');
-                this.classList.toggle('active');
-                if (!mainNav.classList.contains('active')) {
-                    closeAllDropdowns();
-                }
-            });
-        }
+function validateField(input) {
+const rule = rules[input.name];
+if (!rule) return true;
+const msg = rule(input.value);
+const errEl = form.querySelector('[data-err-for="' + input.name + '"]');
+if (errEl) errEl.textContent = msg;
+input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+return !msg;
+}
 
-        dropdownToggles.forEach(dropdownToggle => {
-            dropdownToggle.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                const parentLi = this.closest('.dropdown');
-                if (window.innerWidth > 768 || !mainNav.classList.contains('active')) {
-                    dropdowns.forEach(openDropdown => {
-                        if (openDropdown !== parentLi) {
-                            openDropdown.classList.remove('active');
-                        }
-                    });
-                }
-                parentLi.classList.toggle('active');
-                e.stopPropagation();
-            });
-        });
+form.querySelectorAll('input[name], textarea[name]').forEach(function (input) {
+input.addEventListener('blur', function () { validateField(input); });
+});
 
-        document.querySelectorAll('.main-nav ul li a').forEach(link => {
-            if (!link.classList.contains('dropdown-toggle')) {
-                link.addEventListener('click', function() {
-                    if (mainNav.classList.contains('active')) {
-                        mainNav.classList.remove('active');
-                        if (navToggle) {
-                            navToggle.classList.remove('active');
-                        }
-                    }
-                    closeAllDropdowns();
-                });
-            }
-        });
-        
-        document.addEventListener('click', function(e) {
-            if (window.innerWidth > 768 || (!mainNav.classList.contains('active') && !e.target.closest('.main-nav'))) {
-                const isClickInsideDropdown = e.target.closest('.main-nav .dropdown');
-                if (!isClickInsideDropdown) {
-                    closeAllDropdowns();
-                }
-            }
-        });
+function enviarPorEmail(dados) {
+const assunto = 'Contato pelo site — Consultoria em Riscos';
+const corpo = [
+'Nome: ' + dados.nome,
+'Empresa: ' + dados.empresa,
+'E-mail: ' + dados.email,
+'Telefone: ' + dados.telefone,
+'Mensagem: ' + dados.mensagem
+].map(encodeURIComponent).join('%0D%0A');
+const href = 'mailto:fmg.nexus@outlook.com?subject=' + encodeURIComponent(assunto) + '&body=' + corpo;
+window.location.href = href;
+}
 
-        window.addEventListener('resize', function() {
-            closeAllDropdowns();
-            if (window.innerWidth > 768 && mainNav.classList.contains('active')) {
-                mainNav.classList.remove('active');
-                if (navToggle) {
-                    navToggle.classList.remove('active');
-                }
-            }
-        });
-
-        // --- Novos Scripts para os Modais ---
-
-        // Referências aos elementos dos modais (mantidas para o fechamento ao clicar fora e submissão)
-        const preDiagnosticoModal = document.getElementById('prediagnostico-modal');
-        const mentoriaModal = document.getElementById('mentoria-modal');
-        const openPrediagnosticoBtn = document.getElementById('open-prediagnostico-modal-btn');
-        const openMentoriaBtn = document.getElementById('open-mentoria-modal-btn');
-        const closeButtons = document.querySelectorAll('.modal .close-button'); // Seleciona todos os botões de fechar
-
-        const preDiagnosticoForm = document.getElementById('pre-diagnostico-form');
-        const mentoriaForm = document.getElementById('mentoria-form');
-        const pdFormMessage = document.getElementById('pd-form-message');
-        const mFormMessage = document.getElementById('m-form-message');
-        const pdInteresseError = document.getElementById('pd-interesse-error');
-        const mTopicoError = document.getElementById('m-topico-error');
-
-        // Função genérica para abrir modal
-        function openModal(modalElement) {
-            if (modalElement) {
-                modalElement.style.display = 'flex';
-                document.body.style.overflow = 'hidden';
-            } else {
-                console.error("Erro: Tentativa de abrir um modal que não foi encontrado.");
-            }
-        }
-
-        // Função genérica para fechar modal e resetar
-        function closeModal(modalElement, formElement, messageElement, errorElement) {
-            if (modalElement) {
-                modalElement.style.display = 'none';
-                document.body.style.overflow = '';
-                messageElement.classList.add('hidden');
-                messageElement.textContent = '';
-                if (errorElement) errorElement.classList.add('hidden');
-                formElement.reset();
-            } else {
-                 console.error("Erro: Tentativa de fechar um modal que não foi encontrado.");
-            }
-        }
-
-        // Event Listeners para abrir os modais
-        openPrediagnosticoBtn.addEventListener('click', () => openModal(preDiagnosticoModal));
-        openMentoriaBtn.addEventListener('click', () => openModal(mentoriaModal));
-
-        // Event Listeners para fechar os modais pelos botões 'x'
-        closeButtons.forEach(button => {
-            button.addEventListener('click', function(e) {
-                e.stopPropagation();
-                const modalId = this.getAttribute('data-modal-id');
-                const targetModalElement = document.getElementById(modalId);
-
-                if (modalId === 'prediagnostico-modal') {
-                    closeModal(targetModalElement, preDiagnosticoForm, pdFormMessage, pdInteresseError);
-                } else if (modalId === 'mentoria-modal') {
-                    closeModal(targetModalElement, mentoriaForm, mFormMessage, mTopicoError);
-                }
-            });
-        });
-
-        // Event Listeners para fechar os modais clicando fora
-        window.addEventListener('click', function(event) {
-            if (event.target === preDiagnosticoModal) {
-                closeModal(preDiagnosticoModal, preDiagnosticoForm, pdFormMessage, pdInteresseError);
-            }
-            if (event.target === mentoriaModal) {
-                closeModal(mentoriaModal, mentoriaForm, mFormMessage, mTopicoError);
-            }
-        });
-
-        // --- Funções de Formatação de CPF e CNPJ (Adicionadas para robustez) ---
-        function formatCpfCnpj(event) {
-            let input = event.target;
-            let value = input.value.replace(/\D/g, ''); // Remove tudo que não é dígito
-
-            if (input.id === 'm-cpf') { // CPF
-                if (value.length > 11) value = value.substring(0, 11);
-                if (value.length > 9) value = value.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
-                else if (value.length > 6) value = value.replace(/^(\d{3})(\d{3})(\d{3})$/, '$1.$2.$3');
-                else if (value.length > 3) value = value.replace(/^(\d{3})(\d{3})$/, '$1.$2');
-                else if (value.length > 0) value = value.replace(/^(\d{3})$/, '$1');
-            } else if (input.id === 'pd-cnpj') { // CNPJ
-                if (value.length > 14) value = value.substring(0, 14);
-                if (value.length > 12) value = value.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
-                else if (value.length > 8) value = value.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, '$1.$2.$3/$4');
-                else if (value.length > 5) value = value.replace(/^(\d{2})(\d{3})(\d{3})$/, '$1.$2.$3');
-                else if (value.length > 2) value = value.replace(/^(\d{2})(\d{3})$/, '$1.$2');
-                else if (value.length > 0) value = value.replace(/^(\d{2})$/, '$1');
-            }
-            input.value = value;
-        }
-
-        // Atribui os event listeners para formatar enquanto o usuário digita
-        const cpfInput = document.getElementById('m-cpf');
-        if (cpfInput) cpfInput.addEventListener('input', formatCpfCnpj);
-        
-        const cnpjInput = document.getElementById('pd-cnpj');
-        if (cnpjInput) cnpjInput.addEventListener('input', formatCpfCnpj);
-
-        // --- Lógica de Submissão do Formulário de Pré-diagnóstico ---
-        preDiagnosticoForm.addEventListener('submit', async function(event) {
-            event.preventDefault();
-
-            const pdCheckboxes = document.querySelectorAll('#pre-diagnostico-form input[name="interesse[]"]');
-            let pdIsChecked = false;
-            pdCheckboxes.forEach(checkbox => {
-                if (checkbox.checked) {
-                    pdIsChecked = true;
-                }
-            });
-
-            if (!pdIsChecked) {
-                pdInteresseError.textContent = 'Por favor, selecione pelo menos uma "Principal Área de Interesse".';
-                pdInteresseError.classList.remove('hidden');
-                return;
-            } else {
-                pdInteresseError.classList.add('hidden');
-            }
-
-            try {
-                const response = await fetch(preDiagnosticoForm.action, {
-                    method: 'POST',
-                    body: new FormData(preDiagnosticoForm),
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                if (response.ok) {
-                    pdFormMessage.textContent = 'Seu agendamento de pré-diagnóstico foi enviado com sucesso! Em breve entraremos em contato. Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.';
-                    pdFormMessage.style.color = 'green';
-                    pdFormMessage.classList.remove('hidden');
-                    preDiagnosticoForm.reset();
-                    setTimeout(() => closeModal(preDiagnosticoModal, preDiagnosticoForm, pdFormMessage, pdInteresseError), 3000);
-                } else {
-                    const data = await response.json();
-                    if (data.errors) {
-                         pdFormMessage.textContent = 'Ocorreu um erro ao enviar seu formulário: ' + data.errors.map(e => e.message).join(', ');
-                    } else {
-                         pdFormMessage.textContent = 'Ocorreu um erro inesperado ao enviar seu formulário.';
-                    }
-                    pdFormMessage.style.color = 'red';
-                    pdFormMessage.classList.remove('hidden');
-                }
-            } catch (error) {
-                pdFormMessage.textContent = 'Não foi possível conectar ao servidor. Por favor, tente novamente mais tarde.';
-                pdFormMessage.style.color = 'red';
-                pdFormMessage.classList.remove('hidden');
-                console.error('Erro ao enviar formulário de pré-diagnóstico:', error);
-            }
-        });
-
-
-        // --- Lógica de Submissão do Formulário de Mentoria ---
-        mentoriaForm.addEventListener('submit', async function(event) {
-            event.preventDefault();
-
-            const mCheckboxes = document.querySelectorAll('#mentoria-form input[name="topico[]"]');
-            let mIsChecked = false;
-            mCheckboxes.forEach(checkbox => {
-                if (checkbox.checked) {
-                    mIsChecked = true;
-                }
-            });
-
-            if (!mIsChecked) {
-                mTopicoError.textContent = 'Por favor, selecione pelo menos um "Principal Tópico de Mentoria".';
-                mTopicoError.classList.remove('hidden');
-                return;
-            } else {
-                mTopicoError.classList.add('hidden');
-            }
-
-            try {
-                const response = await fetch(mentoriaForm.action, {
-                    method: 'POST',
-                    body: new FormData(mentoriaForm),
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                if (response.ok) {
-                    mFormMessage.textContent = 'Sua solicitação de mentoria foi enviada com sucesso! Em breve entraremos em contato. Os dados fornecidos serão tratados de forma confidencial e estão sujeitos à LGPD.';
-                    mFormMessage.style.color = 'green';
-                    mFormMessage.classList.remove('hidden');
-                    mentoriaForm.reset();
-                    setTimeout(() => closeModal(mentoriaModal, mentoriaForm, mFormMessage, mTopicoError), 3000);
-                } else {
-                     const data = await response.json();
-                    if (data.errors) {
-                         mFormMessage.textContent = 'Ocorreu um erro ao enviar seu formulário: ' + data.errors.map(e => e.message).join(', ');
-                    } else {
-                         mFormMessage.textContent = 'Ocorreu um erro inesperado ao enviar seu formulário.';
-                    }
-                    mFormMessage.style.color = 'red';
-                    mFormMessage.classList.remove('hidden');
-                }
-            } catch (error) {
-                mFormMessage.textContent = 'Não foi possível conectar ao servidor. Por favor, tente novamente mais tarde.';
-                mFormMessage.style.color = 'red';
-                mFormMessage.classList.remove('hidden');
-                console.error('Erro ao enviar formulário de mentoria:', error);
-            }
-        });
-
-    </script>
+form.addEventListener('submit', function (e) {
+e.preventDefault();
+let ok = true;
+let firstInvalid = null;
+form.querySelectorAll('input[name], textarea[name]').forEach(function (input) {
+if (!validateField(input)) {
+ok = false;
+if (!firstInvalid) firstInvalid = input;
+}
+});
+if (!ok) {
+confirmEl.hidden = true;
+if (firstInvalid) firstInvalid.focus();
+return;
+}
+const dados = {
+nome: form.nome.value.trim(),
+empresa: form.empresa.value.trim(),
+email: form.email.value.trim(),
+telefone: form.telefone.value.trim(),
+mensagem: form.mensagem.value.trim()
+};
+enviarPorEmail(dados);
+confirmEl.textContent = 'Seu cliente de e-mail foi aberto com a mensagem pronta para envio. Caso ele não abra, entre em contato diretamente por fmg.nexus@outlook.com.';
+confirmEl.hidden = false;
+});
+});
+</script>
 </body>
 </html>
